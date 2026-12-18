@@ -361,7 +361,7 @@ nav{gap:16px}
 <p>mote-config is a fixed CLI adapter for desktop settings; Settings and AI assistants share one schema to safely read and write per-user configuration.</p>
 <ul>
 <li>schema / get / set / unset / validate / diff, with --json and --dry-run; covers appearance, launcher, bar.provider, wallpaper, screensaver and boot splash</li>
-<li>Covers appearance, launcher, bar.provider, wallpaper, screensaver switches/timeouts and boot splash; writes keep unknown lines, back up first, replace atomically and stay 0600</li>
+<li>Covers appearance, launcher, bar.provider, wallpaper, screensaver switches/timeouts and boot splash; writes keep unknown lines, back up first, replace atomically and stay 0600; bar.provider defaults to mote-shell and can switch back to Ironbar with automatic fallback</li>
 <li>No daemon and no privilege by default; mote-preview renders in isolation, mote-session-control passed single-owner and 7-path whitelist recovery in an Arch VM, and system boot-splash changes go through explicit pkexec authorization</li>
 </ul>
 </div>
@@ -443,7 +443,7 @@ nav{gap:16px}
 <p>Power and memory come first: idle CPU should approach zero, resident processes must not poll, components start on demand, and UI is native Rust with CPUI.</p>
 <ul>
 <li>No Electron, persistent WebView or heavy shell; anything D-Bus, socket or explicit launch can handle stays off until needed</li>
-<li>Desktop components listen to Wayland, D-Bus, inotify and system events instead of timer polling; the optional native CPUI bar mote-shell provides StatusNotifierWatcher and incremental tray updates with initial PSS around 12–13 MiB while Ironbar stays the default</li>
+<li>Desktop components listen to Wayland, D-Bus, inotify and system events instead of timer polling; the native CPUI bar mote-shell is now the default with StatusNotifierWatcher and incremental tray updates (initial PSS around 12–13 MiB), while Ironbar remains the automatic fallback</li>
 <li>HP t628 class (Celeron J1900 / 4GB / 1080p) is the minimum target; an outer non-Arch baseline exists for the minimal upstream stack, self-built components await formal measurement</li>
 </ul>
 </div>
@@ -466,7 +466,7 @@ nav{gap:16px}
 <p>Mote does not rewrite the kernel, compositor, package manager, login authentication or audio/network stacks; it uses Arch upstream first and adds thin glue for a consistent experience.</p>
 <ul>
 <li>Decision ladder: official upstream → configuration/theming → thin wrapper → minimal fork → self-build only after measured gain</li>
-<li>Labwc, Ironbar, Fuzzel, Mako, greetd and swaylock stay replaceable; mote-bar supports ironbar|mote-shell providers (Ironbar by default, falling back on missing or crashing providers) and shortcuts/panels do not hardcode one app</li>
+<li>Labwc, Ironbar, Fuzzel, Mako, greetd and swaylock stay replaceable; mote-bar defaults to the mote-shell provider, falls back to Ironbar when missing or crashing, and supports explicit switching, so shortcuts and panels do not hardcode one app</li>
 <li>One launcher entry follows MOTE_LAUNCHER → saved choice → auto selection, and a cancel never opens a second launcher</li>
 </ul>
 </div>
