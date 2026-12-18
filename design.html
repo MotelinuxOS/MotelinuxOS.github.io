@@ -4,9 +4,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mote Design — 设计资源下载</title>
 <meta name="description" content="下载 Mote Crystal 光标、字体、图标和 4K 壁纸。">
-<link rel="icon" href="mark-grid.svg"><style>
+<link rel="icon" href="mote.svg"><style>
 *{box-sizing:border-box}
-:root{--ink:#faf9f6;--accent:#9a90ff;--line:#292c34;color:var(--ink);background:#07080a;font-family:"Helvetica Neue",Arial,"PingFang SC","Microsoft Yahei",sans-serif;scroll-behavior:smooth}
+:root{--ink:#faf9f6;--accent:#9a90ff;--brand:#70D6BC;--line:#292c34;color:var(--ink);background:#07080a;font-family:"Helvetica Neue",Arial,"PingFang SC","Microsoft Yahei",sans-serif;scroll-behavior:smooth}
 body,h1,h2,h3,p,pre,ol{margin:0}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;}
 a,button{color:inherit;text-decoration:none}
@@ -39,6 +39,7 @@ nav a:hover,.tools>*:hover,summary:hover,footer a:hover{color:var(--accent)}
 .screen{padding:19px 30px}
 .output{justify-content:space-evenly;margin:12px 0;min-height:194px}
 b,pre{color:var(--accent)}
+#mark{color:var(--brand)}
 pre{font:14px/1.08 Menlo,"DejaVu Sans Mono",monospace;white-space:pre;width:32ch;text-align:center}
 pre:not(.small){text-align:left}
 .info{white-space:nowrap}
@@ -121,7 +122,7 @@ nav{color:#c4c7d0}
 .actions{justify-content:flex-start;flex-wrap:wrap}
 .matrix{display:grid;grid-template-columns:repeat(11,1fr);border-left:1px solid var(--line);background:#050608}
 .matrix i{border-right:1px dashed #21242d;border-bottom:1px dashed #21242d;display:grid;padding:9%}
-.matrix i[style]:before{content:'';background:linear-gradient(var(--angle),#101025,#4130ba 46%,#9a90ff)}
+.matrix i[style]:before{content:'';background:linear-gradient(var(--angle),#091e1d,#217e70 46%,var(--brand))}
 .demo{padding:clamp(26px,4vw,70px) 0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#17191e calc(10% - 1px) 10%)}
 .demo .terminal{margin:0 auto}
 .content{padding:clamp(42px,6vw,88px) var(--pad)}
@@ -205,7 +206,7 @@ nav,.links{font-size:17px}
 
 <section class="hero" id="home">
 <header>
-<a class="brand" href="index.html#home"><img src="mark-grid.svg" alt="">Mote</a>
+<a class="brand" href="index.html#home"><img src="mote.svg" alt="">Mote</a>
 <nav id="nav"><a href="index.html#home" data-en="Overview">主页</a><a href="index.html#desktop" data-en="Desktop">桌面工具</a><a aria-current="page" href="#home" data-en="Design">设计资源</a><a href="index.html#progress" data-en="Progress">开发进度</a><a href="index.html#faq" data-en="FAQ">常见问题</a></nav>
 <div class="tools">
 <button id="lang"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><span data-en="中文">EN</span></button>
