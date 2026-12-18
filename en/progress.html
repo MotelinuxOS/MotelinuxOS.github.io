@@ -268,7 +268,7 @@ nav,.links{font-size:17px}
 <section class="content progress-page" id="progress">
 <nav class="progress-rail" aria-label="Milestone navigation">
 <a href="#m-branding" data-state="ready"><span>01</span><b>Brand &amp; terminal</b></a>
-<a href="#m-components" data-state="preview"><span>02</span><b>Components</b></a>
+<a href="#m-components" data-state="verify"><span>02</span><b>Components</b></a>
 <a href="#m-preview" data-state="preview"><span>03</span><b>Grid preview</b></a>
 <a href="#m-files" data-state="active"><span>04</span><b>Files</b></a>
 <a href="#m-installer" data-state="verify"><span>05</span><b>Installer</b></a>
@@ -290,10 +290,10 @@ nav,.links{font-size:17px}
 <li class="roadmap-item" id="m-branding" data-state="ready"><div class="roadmap-index" aria-hidden="true">01</div>
 <div class="roadmap-main">
 <div class="roadmap-head">
-<h2>Branding, Fastfetch &amp; terminal artwork</h2>
+<h2>Branding, type, wallpapers &amp; terminal artwork</h2>
 <span class="roadmap-status">First draft ready</span>
 </div>
-<p>Hexagon M mark, branding package, terminal artwork and Fastfetch config include previews and packaging scripts.</p>
+<p>Hexagon M mark, Crystal icons and cursors, Mote Display SC 0.4 with full Chinese coverage, 1080p/4K system wallpapers, branding package and Fastfetch config are previewable or packaged by scripts.</p>
 </div>
 <div class="roadmap-art" aria-hidden="true"><svg viewBox="0 0 260 170" aria-hidden="true">
 <rect x="8" y="8" width="244" height="154" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".35"/>
@@ -311,16 +311,16 @@ nav,.links{font-size:17px}
 <rect x="234" y="20" width="10" height="10" opacity=".32"/>
 </g>
 <path d="M154 128h76" stroke="currentColor" opacity=".4"/>
-<text x="18" y="151" fill="currentColor" opacity=".75" font-family="Mote, sans-serif" font-size="8.5" letter-spacing="1.3">BRAND / FASTFETCH</text>
+<text x="18" y="151" fill="currentColor" opacity=".75" font-family="Mote, sans-serif" font-size="8.5" letter-spacing="1.3">BRAND / TYPE / WALLPAPER</text>
 </svg></div>
 </li>
-<li class="roadmap-item" id="m-components" data-state="preview"><div class="roadmap-index" aria-hidden="true">02</div>
+<li class="roadmap-item" id="m-components" data-state="verify"><div class="roadmap-index" aria-hidden="true">02</div>
 <div class="roadmap-main">
 <div class="roadmap-head">
-<h2>Desktop components: launcher, settings, panel &amp; control center</h2>
-<span class="roadmap-status">Preview available</span>
+<h2>Desktop components: config, settings, launcher, panel &amp; wallpaper</h2>
+<span class="roadmap-status">Verification in progress</span>
 </div>
-<p>Rust + CPUI prototypes run and include UI snapshots; real Arch + Labwc session acceptance is still pending.</p>
+<p>mote-config covers appearance, launcher, wallpaper and boot splash; Settings includes a wallpaper page with a system file picker and PNG/JPEG preview; launcher, panel and settings prototypes have UI tests; real Arch + Labwc session acceptance is still pending.</p>
 </div>
 <div class="roadmap-art" aria-hidden="true"><svg viewBox="0 0 260 170" aria-hidden="true">
 <rect x="8" y="8" width="244" height="154" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".35"/>
@@ -349,7 +349,7 @@ nav,.links{font-size:17px}
 <circle cx="206" cy="94" r="12"/>
 <path d="M206 86v8l6 4"/>
 </g>
-<text x="18" y="151" fill="currentColor" opacity=".75" font-family="Mote, sans-serif" font-size="8.5" letter-spacing="1.3">LABWC / LAUNCHER / PANEL</text>
+<text x="18" y="151" fill="currentColor" opacity=".75" font-family="Mote, sans-serif" font-size="8.5" letter-spacing="1.3">CONFIG / SETTINGS / PANEL</text>
 </svg></div>
 </li>
 <li class="roadmap-item" id="m-preview" data-state="preview"><div class="roadmap-index" aria-hidden="true">03</div>
@@ -358,7 +358,7 @@ nav,.links{font-size:17px}
 <h2>Mote Grid interactive desktop preview</h2>
 <span class="roadmap-status">Interactive preview</span>
 </div>
-<p>Offline single-file prototype covers windows, launcher, control center, appearance and installer flows; it does not represent real system capabilities.</p>
+<p>Offline single-file prototype covers windows, launcher, control center, appearance/wallpapers and installer flows; it shares the system visual language but does not represent real system capabilities.</p>
 </div>
 <div class="roadmap-art" aria-hidden="true"><svg viewBox="0 0 260 170" aria-hidden="true">
 <rect x="8" y="8" width="244" height="154" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".35"/>
@@ -405,7 +405,7 @@ nav,.links{font-size:17px}
 <h2>Graphical installer &amp; offline deployment pipeline</h2>
 <span class="roadmap-status">Local tests passing</span>
 </div>
-<p>Read-only probing, plan validation, offline image build and executor have local tests; Arch builder and disposable UEFI VM acceptance are still pending.</p>
+<p>Read-only probing, plan validation, offline image build, executor and splash/boot-entry configuration have local tests; Arch builder and disposable UEFI VM acceptance are still pending.</p>
 </div>
 <div class="roadmap-art" aria-hidden="true"><svg viewBox="0 0 260 170" aria-hidden="true">
 <rect x="8" y="8" width="244" height="154" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".35"/>

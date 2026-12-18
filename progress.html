@@ -268,7 +268,7 @@ nav,.links{font-size:17px}
 <section class="content progress-page" id="progress">
 <nav class="progress-rail" aria-label="里程碑导航">
 <a href="#m-branding" data-state="ready"><span>01</span><b>品牌与终端</b></a>
-<a href="#m-components" data-state="preview"><span>02</span><b>桌面组件</b></a>
+<a href="#m-components" data-state="verify"><span>02</span><b>桌面组件</b></a>
 <a href="#m-preview" data-state="preview"><span>03</span><b>Grid 预览</b></a>
 <a href="#m-files" data-state="active"><span>04</span><b>文件管理器</b></a>
 <a href="#m-installer" data-state="verify"><span>05</span><b>安装器</b></a>
@@ -290,10 +290,10 @@ nav,.links{font-size:17px}
 <li class="roadmap-item" id="m-branding" data-state="ready"><div class="roadmap-index" aria-hidden="true">01</div>
 <div class="roadmap-main">
 <div class="roadmap-head">
-<h2>品牌、Fastfetch 与终端字符画</h2>
+<h2>品牌、字体、壁纸与终端字符画</h2>
 <span class="roadmap-status">初版完成</span>
 </div>
-<p>六边形 M 标识、品牌包、终端字符画与 Fastfetch 配置已有预览和打包脚本。</p>
+<p>六边形 M 标识、Crystal 图标与指针、Mote Display SC 0.4 完整中文字形、1080p/4K 系统壁纸、品牌包与 Fastfetch 配置均可预览或打包。</p>
 </div>
 <div class="roadmap-art" aria-hidden="true"><svg viewBox="0 0 260 170" aria-hidden="true">
 <rect x="8" y="8" width="244" height="154" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".35"/>
@@ -311,16 +311,16 @@ nav,.links{font-size:17px}
 <rect x="234" y="20" width="10" height="10" opacity=".32"/>
 </g>
 <path d="M154 128h76" stroke="currentColor" opacity=".4"/>
-<text x="18" y="151" fill="currentColor" opacity=".75" font-family="Mote, sans-serif" font-size="8.5" letter-spacing="1.3">BRAND / FASTFETCH</text>
+<text x="18" y="151" fill="currentColor" opacity=".75" font-family="Mote, sans-serif" font-size="8.5" letter-spacing="1.3">BRAND / TYPE / WALLPAPER</text>
 </svg></div>
 </li>
-<li class="roadmap-item" id="m-components" data-state="preview"><div class="roadmap-index" aria-hidden="true">02</div>
+<li class="roadmap-item" id="m-components" data-state="verify"><div class="roadmap-index" aria-hidden="true">02</div>
 <div class="roadmap-main">
 <div class="roadmap-head">
-<h2>桌面组件：启动器、设置中心、顶栏与控制中心</h2>
-<span class="roadmap-status">预览可用</span>
+<h2>桌面组件：配置、设置中心、启动器、顶栏与壁纸</h2>
+<span class="roadmap-status">分项验证中</span>
 </div>
-<p>Rust + CPUI 原型可运行并提供界面快照；真实 Arch + Labwc 会话仍需逐项验收。</p>
+<p>mote-config 已覆盖外观、启动器、壁纸与启动画面开关；设置中心含壁纸页、系统文件选择与 PNG/JPEG 预览；启动器、顶栏与设置原型已有界面测试；真实 Arch + Labwc 会话仍需逐项验收。</p>
 </div>
 <div class="roadmap-art" aria-hidden="true"><svg viewBox="0 0 260 170" aria-hidden="true">
 <rect x="8" y="8" width="244" height="154" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".35"/>
@@ -349,7 +349,7 @@ nav,.links{font-size:17px}
 <circle cx="206" cy="94" r="12"/>
 <path d="M206 86v8l6 4"/>
 </g>
-<text x="18" y="151" fill="currentColor" opacity=".75" font-family="Mote, sans-serif" font-size="8.5" letter-spacing="1.3">LABWC / LAUNCHER / PANEL</text>
+<text x="18" y="151" fill="currentColor" opacity=".75" font-family="Mote, sans-serif" font-size="8.5" letter-spacing="1.3">CONFIG / SETTINGS / PANEL</text>
 </svg></div>
 </li>
 <li class="roadmap-item" id="m-preview" data-state="preview"><div class="roadmap-index" aria-hidden="true">03</div>
@@ -358,7 +358,7 @@ nav,.links{font-size:17px}
 <h2>Mote Grid 交互桌面预览</h2>
 <span class="roadmap-status">交互预览</span>
 </div>
-<p>离线单文件样机覆盖窗口、启动器、控制中心、外观与安装向导流程，不代表真实系统能力。</p>
+<p>离线单文件样机覆盖窗口、启动器、控制中心、外观/壁纸与安装向导流程，与系统默认视觉同源，但不代表真实系统能力。</p>
 </div>
 <div class="roadmap-art" aria-hidden="true"><svg viewBox="0 0 260 170" aria-hidden="true">
 <rect x="8" y="8" width="244" height="154" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".35"/>
@@ -405,7 +405,7 @@ nav,.links{font-size:17px}
 <h2>图形安装向导与离线部署链路</h2>
 <span class="roadmap-status">本地测试通过</span>
 </div>
-<p>只读探测、方案校验、离线镜像构建与执行器已有本地测试；尚未在 Arch 构建机和一次性 UEFI VM 验收。</p>
+<p>只读探测、方案校验、离线镜像构建、执行器与启动画面/启动项配置已有本地测试；尚未在 Arch 构建机和一次性 UEFI VM 验收。</p>
 </div>
 <div class="roadmap-art" aria-hidden="true"><svg viewBox="0 0 260 170" aria-hidden="true">
 <rect x="8" y="8" width="244" height="154" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".35"/>

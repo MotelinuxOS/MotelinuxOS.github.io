@@ -19,7 +19,7 @@ function brandingArt() {
 <rect x="234" y="20" width="10" height="10" opacity=".32"/>
 </g>
 <path d="M154 128h76" stroke="currentColor" opacity=".4"/>
-${label('BRAND / FASTFETCH')}
+${label('BRAND / TYPE / WALLPAPER')}
 </svg>`;
 }
 
@@ -51,7 +51,7 @@ function componentsArt() {
 <circle cx="206" cy="94" r="12"/>
 <path d="M206 86v8l6 4"/>
 </g>
-${label('LABWC / LAUNCHER / PANEL')}
+${label('CONFIG / SETTINGS / PANEL')}
 </svg>`;
 }
 
@@ -144,7 +144,7 @@ function isoArt() {
 
 const items = [
   {id: 'branding', state: 'ready', art: brandingArt()},
-  {id: 'components', state: 'preview', art: componentsArt()},
+  {id: 'components', state: 'verify', art: componentsArt()},
   {id: 'preview', state: 'preview', art: gridArt()},
   {id: 'files', state: 'active', art: filesArt()},
   {id: 'installer', state: 'verify', art: installerArt()},
