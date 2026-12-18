@@ -35,12 +35,20 @@ const art = {
 <path d="M8 4H24L32 16 24 28H8L0 16Z M7 10H11L16 15 21 10H25V22H21V16L16 21 11 16V22H7Z" fill="currentColor" fill-rule="evenodd"/>
 </g>
 <g fill="currentColor">
-<rect x="38" y="70" width="5" height="10" opacity=".35"/>
-<rect x="47" y="66" width="5" height="14" opacity=".55"/>
-<rect x="56" y="62" width="5" height="18"/>
-<rect x="65" y="66" width="5" height="14" opacity=".55"/>
-<rect x="74" y="70" width="5" height="10" opacity=".35"/>
+<rect x="23" y="64" width="4" height="4" opacity=".22"/>
+<rect x="30" y="64" width="4" height="4" opacity=".28"/>
+<rect x="37" y="64" width="4" height="4" opacity=".36"/>
+<rect x="44" y="64" width="4" height="4" opacity=".48"/>
+<rect x="51" y="64" width="4" height="4" opacity=".64"/>
+<rect x="58" y="64" width="4" height="4"/>
+<rect x="65" y="64" width="4" height="4" opacity=".64"/>
+<rect x="72" y="64" width="4" height="4" opacity=".48"/>
+<rect x="79" y="64" width="4" height="4" opacity=".36"/>
+<rect x="86" y="64" width="4" height="4" opacity=".28"/>
+<rect x="93" y="64" width="4" height="4" opacity=".22"/>
 </g>
+<path d="M23 74h28" stroke="currentColor" opacity=".35"/>
+<path d="M60 74h14" stroke="currentColor" stroke-width="1.6"/>
 </svg>`,
   light: `<svg viewBox="0 0 120 96" aria-hidden="true">
 <rect x="12" y="12" width="96" height="72" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".45"/>
