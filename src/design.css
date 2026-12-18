@@ -24,7 +24,7 @@
 .library{grid-column:1/-1;margin-top:-40px;border-block:1px solid var(--line)}
 .library summary{font-size:16px;color:var(--accent)}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:6px;padding-bottom:20px}
-.tiles a,.tiles figure{margin:0;display:grid;place-items:center;align-content:center;gap:12px;height:104px;font:13px system-ui;color:#102b44;background:#edebf6}
+.tiles a,.tiles figure{margin:0;display:grid;place-items:center;align-content:center;gap:12px;height:104px;font:13px Mote,sans-serif;color:#102b44;background:#edebf6}
 .tiles a:hover,.tiles figure:hover{background:#d6d0ff}
 .tiles img{width:32px;height:32px;object-fit:contain}
 .tiles figcaption{pointer-events:none}

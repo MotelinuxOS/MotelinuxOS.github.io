@@ -24,6 +24,16 @@ for (const line of read(root + 'SHA256SUMS').trim().split('\n')) {
 
 const dictionaries = Object.fromEntries(LANGUAGES.map(lang => [lang, loadDictionary(lang)]));
 validateDictionaries(dictionaries);
+const fontCoverage = new Set(JSON.parse(read('fonts/MoteDisplaySC-Web.coverage.json')).codepoints);
+for (const [lang, dict] of Object.entries(dictionaries)) {
+  for (const [key, value] of Object.entries(dict)) {
+    for (const ch of value) {
+      const cp = ch.codePointAt(0);
+      if (cp > 127 && !fontCoverage.has(cp))
+        throw Error(`Font subset is missing ${JSON.stringify(ch)} (U+${cp.toString(16).toUpperCase()}) used by ${lang}/${key}`);
+    }
+  }
+}
 
 function prefixCssUrls(css, base) {
   if (!base) return css;
@@ -140,5 +150,14 @@ for (const {file, html} of outputs) {
   writeFileSync(file, html);
 }
 for (const {file, html} of outputs) checkLocalTargets(file, html);
+for (const {file, html} of outputs) {
+  // Terminal demo keeps a monospace fallback, so its box-drawing/ASCII art is excluded.
+  const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<section class="demo">[\s\S]*?<\/section>/g, '');
+  for (const ch of text) {
+    const cp = ch.codePointAt(0);
+    if (cp > 127 && !fontCoverage.has(cp))
+      throw Error(`Font subset is missing ${JSON.stringify(ch)} (U+${cp.toString(16).toUpperCase()}) in ${file}`);
+  }
+}
 
 console.log(`Built ${outputs.length} locale pages: ${outputs.map(o => o.file).join(', ')}`);

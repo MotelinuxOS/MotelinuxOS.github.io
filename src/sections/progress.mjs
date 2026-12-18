@@ -1,6 +1,6 @@
 import {escapeHtml} from '../i18n.mjs';
 
-const label = (text) => `<text x="18" y="151" fill="currentColor" opacity=".75" font-family="ui-monospace,Menlo,monospace" font-size="8.5" letter-spacing="1.3">${text}</text>`;
+const label = (text) => `<text x="18" y="151" fill="currentColor" opacity=".75" font-family="Mote, sans-serif" font-size="8.5" letter-spacing="1.3">${text}</text>`;
 
 function brandingArt() {
   return `<svg viewBox="0 0 260 170" aria-hidden="true">
@@ -103,7 +103,7 @@ function installerArt() {
   let boxes = '';
   steps.forEach((x, i) => {
     boxes += `<rect x="${x}" y="52" width="42" height="50" fill="${i < 3 ? 'currentColor' : 'none'}" fill-opacity="${i < 3 ? '.1' : '0'}" stroke="currentColor" opacity="${i === 3 ? '.45' : '.85'}" ${i === 3 ? 'stroke-dasharray="4 4"' : ''}/>`;
-    boxes += `<text x="${x + 6}" y="72" fill="currentColor" opacity=".75" font-family="ui-monospace,Menlo,monospace" font-size="8">0${i + 1}</text>`;
+    boxes += `<text x="${x + 6}" y="72" fill="currentColor" opacity=".75" font-family="Mote, sans-serif" font-size="8">0${i + 1}</text>`;
     if (i < 3) {
       boxes += `<path d="M${x + 12} 86l5 5 10-11" fill="none" stroke="currentColor" stroke-width="1.6"/>`;
       if (i < 3) boxes += `<path d="M${x + 42} 77h14" stroke="currentColor" opacity=".5"/><path d="M${56 + x} 77l-4-3M${56 + x} 77l-4 3" stroke="currentColor" opacity=".5"/>`;
@@ -138,7 +138,7 @@ function isoArt() {
 <circle cx="170" cy="104" r="17" stroke-dasharray="4 4"/>
 <path d="M170 95v18M161 104h18"/>
 </g>
-<text x="18" y="151" fill="currentColor" opacity=".75" font-family="ui-monospace,Menlo,monospace" font-size="8.5" letter-spacing="1.3">0.1.0-preview.1 / VM + HARDWARE</text>
+<text x="18" y="151" fill="currentColor" opacity=".75" font-family="Mote, sans-serif" font-size="8.5" letter-spacing="1.3">0.1.0-preview.1 / VM + HARDWARE</text>
 </svg>`;
 }
 

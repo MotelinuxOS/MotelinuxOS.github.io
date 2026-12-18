@@ -44,7 +44,7 @@ ${header}
 <div class="sample type" id="type"><input aria-label="${h(t('design.type.aria'))}" spellcheck="false" maxlength="36" value="${h(t('design.type.value'))}"></div>
 <div><h2>Mote Display SC</h2>
 <p>${h(t('design.type.desc'))}</p>
-<div class="get"><a href="${u('fonts/MoteDisplaySC-Preview.zip')}" download>${h(t('design.type.preview'))}</a><a href="${u('MOTE-LICENSE.txt')}">${h(t('design.type.license'))}</a></div>
+<div class="get"><a href="${u('fonts/MoteDisplaySC-0.4.zip')}" download>${h(t('design.type.preview'))}</a><a href="${u('fonts/MoteDisplaySC-NOTICE.txt')}">${h(t('design.type.license'))}</a></div>
 <div class="get">${link('MoteDisplay-Regular.ttf', t('design.type.latin'))}</div></div>
 <div class="sample icons" aria-hidden="true">${strip(['mote-files', 'mote-terminal', 'mote-settings', 'mote-store'])}</div>
 <div><h2>Crystal Icons</h2>

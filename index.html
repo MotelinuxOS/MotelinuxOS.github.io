@@ -8,9 +8,10 @@
 <link rel="alternate" hreflang="en" href="en/index.html">
 <link rel="alternate" hreflang="x-default" href="index.html">
 <link rel="icon" href="mote.svg">
+<link rel="preload" href="fonts/MoteDisplaySC-Web.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 *{box-sizing:border-box}
-:root{--ink:#faf9f6;--accent:#9a90ff;--brand:#70D6BC;--line:#292c34;color:var(--ink);background:#07080a;font-family:"Helvetica Neue",Arial,"PingFang SC","Microsoft Yahei",sans-serif;scroll-behavior:smooth}
+:root{--ink:#faf9f6;--accent:#9a90ff;--brand:#70D6BC;--line:#292c34;color:var(--ink);background:#07080a;font-family:Mote,"PingFang SC","Microsoft Yahei",sans-serif;scroll-behavior:smooth}
 body,h1,h2,h3,p,pre,ol{margin:0}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;}
 a,button{color:inherit;text-decoration:none}
@@ -105,7 +106,7 @@ summary,li{font-size:16px}
 
 @media(max-width:900px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.gallery a{font-size:12px}}
-@font-face{font-family:Mote;src:url(fonts/MoteDisplaySC-Regular.ttf) format("truetype");font-display:swap}
+@font-face{font-family:Mote;src:url(fonts/MoteDisplaySC-Web.woff2) format("woff2");font-display:swap}
 :root{--page:min(92%,1380px);--pad:clamp(18px,3vw,52px)}
 header,footer,.content,.rail,.stage,.demo{width:var(--page);margin:auto}
 header{height:78px;position:relative;z-index:2}
@@ -177,19 +178,19 @@ nav,.links{font-size:17px}
 .progress-page .progress-rail a{position:relative;display:flex;flex-direction:column;gap:10px;padding:18px 16px 16px;border-left:1px solid var(--line);color:#b6bac4;transition:background .18s ease}
 .progress-page .progress-rail a:first-child{border-left:0}
 .progress-page .progress-rail a::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:var(--state);opacity:.85}
-.progress-page .progress-rail a span{font:600 11px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;color:var(--state)}
+.progress-page .progress-rail a span{font:600 11px/1 Mote,sans-serif;letter-spacing:.1em;color:var(--state)}
 .progress-page .progress-rail a b{font-size:14px;line-height:1.35;font-weight:600;color:var(--ink)}
 .progress-page .progress-rail a:hover{background:#11131a}
 .progress-page .progress-rail a:hover b{color:var(--accent)}
 .progress-page .progress-rail a:focus-visible{outline-offset:-3px;z-index:1}
 .progress-page .goal-band{display:grid;grid-template-columns:minmax(220px,.9fr) 2.1fr;margin-top:28px;border:1px solid var(--line);background:#090a0e}
 .progress-page .goal-label{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:24px 26px;border-right:1px solid var(--line);background:linear-gradient(135deg,rgba(154,144,255,.09),transparent 62%)}
-.progress-page .goal-label small{font:600 12px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;color:var(--accent)}
+.progress-page .goal-label small{font:600 12px/1 Mote,sans-serif;letter-spacing:.12em;color:var(--accent)}
 .progress-page .goal-label strong{font-size:clamp(20px,2vw,28px);font-weight:500;letter-spacing:-.02em;color:var(--ink)}
 .progress-page .goal-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;margin:0;padding:0}
 .progress-page .goal-list li{display:flex;flex-direction:column;gap:10px;padding:24px 20px;border-left:1px solid var(--line)}
 .progress-page .goal-list li:first-child{border-left:0}
-.progress-page .goal-list b{font:600 12px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:var(--brand)}
+.progress-page .goal-list b{font:600 12px/1 Mote,sans-serif;letter-spacing:.08em;color:var(--brand)}
 .progress-page .goal-list span{font-size:15px;line-height:1.4;font-weight:600;color:var(--ink)}
 .progress-page .roadmap{list-style:none;margin:28px 0 0;padding:0;border:1px solid var(--line);border-bottom:0;background:#08090c}
 .progress-page .roadmap li.roadmap-item{display:grid;grid-template-columns:84px minmax(0,1fr) 300px;align-items:stretch;gap:0;padding:0;border-top:1px solid var(--line);scroll-margin-top:24px;transition:background .18s ease}
@@ -199,8 +200,8 @@ nav,.links{font-size:17px}
 .progress-page .roadmap-index::after{content:'';width:7px;height:7px;background:var(--state)}
 .progress-page .roadmap-main{padding:26px 28px 28px;min-width:0}
 .progress-page .roadmap-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
-.progress-page .roadmap-head h2{margin:0;font:600 clamp(19px,1.7vw,24px)/1.35 "Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:-.015em;color:var(--ink)}
-.progress-page .roadmap-status{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;margin-top:2px;padding:6px 10px;border:1px solid var(--state);color:var(--state);font:600 12px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;white-space:nowrap}
+.progress-page .roadmap-head h2{margin:0;font:600 clamp(19px,1.7vw,24px)/1.35 Mote,"PingFang SC",sans-serif;letter-spacing:-.015em;color:var(--ink)}
+.progress-page .roadmap-status{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;margin-top:2px;padding:6px 10px;border:1px solid var(--state);color:var(--state);font:600 12px/1 Mote,sans-serif;letter-spacing:.04em;white-space:nowrap}
 .progress-page .roadmap-status::before{content:'';width:6px;height:6px;background:var(--state)}
 .progress-page .roadmap-item[data-state="planned"] .roadmap-status{border-style:dashed}
 .progress-page .roadmap-main p{margin-top:12px;max-width:62ch;color:#aeb3bd;line-height:1.75;font-size:15px}
