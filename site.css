@@ -20,7 +20,7 @@ nav a:hover,.tools>*:hover,summary:hover,footer a:hover{color:#127865}
 .intro{text-align:center;margin:clamp(34px,6vh,86px) auto 0}
 .status{display:inline-flex;gap:9px;background:#eafff890;border:1px solid #81b8a87a;border-radius:30px;font-size:13px;padding:6px 14px}
 .status i{background:#189876;width:7px;height:7px;border-radius:50%;box-shadow:0 0 0 3px #28ba8c22}
-h1{font-size:clamp(78px,8vw,126px);letter-spacing:-.075em;line-height:1.04;margin:17px 0;color:#0d3031}
+h1{font-size:clamp(78px,8vw,126px);letter-spacing:-.045em;line-height:1.04;margin:17px 0;color:#0d3031}
 .intro p{font-size:clamp(18px,1.55vw,24px);line-height:1.55;color:#294c4a}
 .actions{margin-top:30px;justify-content:center;gap:14px}
 .actions a{gap:10px;height:50px;padding:0 23px;border-radius:12px;background:#f0fffae6;border:1px solid #aecfc5;font-weight:550;font-size:16px;transition:transform .2s}
@@ -107,7 +107,7 @@ summary,li{font-size:16px}
 .hero .status i,.hero .actions .primary{background:var(--mint);color:var(--ink)}
 .hero .actions{justify-content:flex-start;color:var(--ink)}
 .hero nav a:hover,.hero .tools>*:hover{color:var(--mint)}
-.sculpture{position:absolute;z-index:-1;left:34%;top:52%;transform:translateY(-50%);width:84%;mask-image:linear-gradient(90deg,transparent,#000 32%),linear-gradient(transparent,#000 15% 85%,transparent);mask-composite:intersect}
+.sculpture{height:auto;position:absolute;z-index:-1;left:calc(50% + min(26vw,390px));top:52%;transform:translate(-50%,-50%);width:min(84%,1480px);mask-image:linear-gradient(90deg,transparent,#000 32%),linear-gradient(transparent,#000 15% 85%,transparent);mask-composite:intersect}
 .demo{background:linear-gradient(#031828 50%,transparent 50%);padding:1px 0}
 .demo .terminal{margin:0 auto}
 .gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
