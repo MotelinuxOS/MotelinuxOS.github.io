@@ -1,3 +1,4 @@
+import matrix from './src/sections/matrix.mjs';
 import {readFileSync, writeFileSync, accessSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import walls from './src/sections/walls.mjs';
@@ -19,9 +20,10 @@ function render(file,body,isDesign=false){
       .replace('<body>','<body data-title="Mote Design — Downloads">');
     header=header.replaceAll('href="#','href="index.html#').replace('href="design.html"','aria-current="page" href="#home"');
   }
-  const css=read('site.css')+(isDesign?read('src/design.css').replaceAll('__VERSION__',version):'');
+  const css=read('site.css')+(isDesign?read('src/design.css'):'');
   const page=[head,...body,section('footer')].join('\n')
     .replace('<!-- header -->',()=>header)
+    .replace('<!-- matrix -->',()=>matrix)
     .replace('<!-- styles -->',()=>'<style>\n'+css+'</style>')
     .replace('<!-- scripts -->',()=>'<script>\n'+read('site.js')+'</script>');
   for(const [,path] of page.matchAll(/(?:href|src)="(?!https:|#)([^"]+)"/g)){
