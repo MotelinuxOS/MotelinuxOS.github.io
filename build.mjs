@@ -5,6 +5,7 @@ import path from 'node:path';
 import {renderWalls} from './src/sections/walls.mjs';
 import {renderDesign, version} from './src/sections/design.mjs';
 import {renderProgress} from './src/sections/progress.mjs';
+import {renderInnovation} from './src/sections/innovation.mjs';
 import {
   LANGUAGES, LANG_META, loadDictionary, validateDictionaries, translator, escapeHtml, fillTemplate
 } from './src/i18n.mjs';
@@ -70,6 +71,7 @@ function pageContext(lang, page, t, dict, {header, matrix: matrixHtml, styles}) 
     langAltCode: LANG_META[other].hreflang,
     homeAttr: current('index'),
     desktopAttr: current('desktop'),
+    innovationAttr: current('innovation'),
     designAttr: current('design'),
     progressAttr: current('progress'),
     faqAttr: current('faq'),
@@ -112,7 +114,7 @@ const headTemplate = section('head');
 const headerTemplate = section('header');
 const footerTemplate = section('footer');
 const pageTemplate = section('page');
-const pages = ['index', 'desktop', 'design', 'progress', 'faq'];
+const pages = ['index', 'desktop', 'innovation', 'design', 'progress', 'faq'];
 const outputs = [];
 
 for (const lang of LANGUAGES) {
@@ -131,12 +133,12 @@ for (const lang of LANGUAGES) {
     if (isDesign) {
       body = [renderDesign(ctx), renderWalls(ctx)].join('\n');
     } else if (page === 'index') {
-      body = ['hero', 'terminal'].map(name => fillTemplate(section(name), t, ctx)).join('\n');
+      body = ['hero', 'terminal', 'innovations'].map(name => fillTemplate(section(name), t, ctx)).join('\n');
     } else {
       ctx.kicker = escapeHtml(t(`pages.${page}.kicker`));
       ctx.heading = escapeHtml(t(`${page}.title`));
       ctx.lead = escapeHtml(t(`${page}.lead`));
-      const content = page === 'progress' ? renderProgress(ctx) : fillTemplate(section(page), t, ctx);
+      const content = page === 'progress' ? renderProgress(ctx) : page === 'innovation' ? renderInnovation(ctx) : fillTemplate(section(page), t, ctx);
       body = [fillTemplate(pageTemplate, t, ctx), content].join('\n');
     }
     const footer = fillTemplate(footerTemplate, t, ctx);

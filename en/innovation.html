@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mote Linux — Innovations and design principles</title>
+<meta name="description" content="Mote Linux&#39;s offline install trust chain, verifiable config interface, Mote Grid visual system, event-driven lightweight desktop and upstream-first architecture.">
+<link rel="alternate" hreflang="zh-CN" href="../innovation.html">
+<link rel="alternate" hreflang="en" href="innovation.html">
+<link rel="alternate" hreflang="x-default" href="../innovation.html">
+<link rel="icon" href="../mote.svg">
+<link rel="preload" href="../fonts/MoteDisplaySC-Web.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#faf9f6;--accent:#9a90ff;--brand:#70D6BC;--line:#292c34;color:var(--ink);background:#07080a;font-family:Mote,"PingFang SC","Microsoft Yahei",sans-serif;scroll-behavior:smooth}
+body,h1,h2,h3,p,pre,ol{margin:0}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;}
+a,button{color:inherit;text-decoration:none}
+button{border:0;background:none;cursor:pointer;padding:0;font:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+.hero{background:#07080a;color:white;position:relative;isolation:isolate;overflow:hidden}
+header,.brand,nav,.tools,.tools>*,.actions,.actions a,.status,.bar,.dots,.output,li,summary{display:flex;align-items:center}
+header{width:min(88%,1240px);margin:auto;justify-content:space-between;height:88px}
+.brand{font-weight:700;font-size:25px;letter-spacing:-1px;gap:9px}
+.brand img{width:40px;}
+nav{gap:36px;font-size:15px;font-weight:500}
+nav a,.tools>*{padding:10px 0}
+nav a:hover,.tools>*:hover,summary:hover,footer a:hover{color:var(--accent)}
+.tools{gap:22px;font-size:14px;font-weight:600}
+.tools>*{gap:7px}
+.tools a svg{width:23px;height:23px}
+#menu{display:none}
+.actions{margin-top:30px;justify-content:center;gap:14px}
+.actions a{gap:10px;height:50px;padding:0 23px;background:#08090c;border:1px solid var(--line);font-weight:550;font-size:16px;transition:transform .2s}
+.actions .primary{background:var(--accent);color:#060812;border-color:var(--accent)}
+.actions a:hover{transform:translateY(-3px)}
+.arrow{width:15px;height:15px}
+.terminal{width:min(650px,91%);margin:clamp(44px,7vh,100px) auto 0;border:1px solid var(--line);background:#0c0e13;color:#f6f5ef;font:15px/1.45 Menlo,Consolas,monospace;overflow:hidden}
+.bar{height:43px;justify-content:center;position:relative;font:13px Menlo,monospace;color:#bdbdcd;background:#ffffff09;border-bottom:1px solid #ffffff12}
+.dots,#switch{position:absolute;left:18px;gap:8px}
+.dots i{width:11px;height:11px;background:var(--accent)}
+.dots i+i{background:#594ac1}.dots i:last-child{background:#342a78}
+#switch{left:auto;right:10px;padding:8px;display:flex}
+#switch:hover{color:var(--accent)}
+.screen{padding:19px 30px}
+.output{justify-content:space-evenly;margin:12px 0;min-height:194px}
+b,pre{color:var(--accent)}
+#mark{color:var(--brand)}
+pre{font:14px/1.08 Menlo,"DejaVu Sans Mono",monospace;white-space:pre;width:32ch;text-align:center}
+pre:not(.small){text-align:left}
+.info{white-space:nowrap}
+.colors{margin-top:12px;height:17px;width:152px;background:linear-gradient(90deg,#3b5359 12.5%,#e99390 0 25%,#9a90ff 0 37.5%,#f2da8c 0 50%,#83b6dd 0 62.5%,#bcaaed 0 75%,#ffb778 0 87.5%,#e2eeea 0)}
+.cursor{display:inline-block;background:var(--accent);width:9px;height:16px;vertical-align:middle}
+.content{width:min(86%,1100px);margin:auto;padding:84px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(30px,3vw,44px);letter-spacing:-.05em;margin-bottom:34px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:5%}
+article svg{height:34px;width:34px;color:var(--accent)}
+h3{margin:18px 0 10px;font-size:21px}
+.content p{line-height:1.9;color:#aeb3bd;max-width:680px}
+ol{padding:0}
+li,summary{padding:21px 0;justify-content:space-between;gap:18px}
+li+li,details+details{border-top:1px solid var(--line)}
+li span{color:var(--accent);white-space:nowrap;font-size:14px}
+summary{cursor:pointer;font-weight:600;font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font-size:24px;font-weight:400}
+details[open] summary:after{content:'−'}
+details p{padding:0 0 20px}
+details a{text-decoration:underline}
+
+@media(max-width:850px){
+
+nav{gap:17px}
+}
+@media(max-width:780px){
+header{height:68px;position:relative;z-index:1}
+nav{display:none;position:absolute;top:100%;width:100%;background:#111319;padding:15px;gap:4px}
+nav.open{display:flex;flex-direction:column}
+#menu{display:flex}
+.brand{font-size:22px}.brand img{width:34px}
+.tools{gap:16px}
+
+
+
+
+.actions a{padding:0 16px;height:46px;font-size:14px}
+.terminal{font-size:2.55vw;margin-top:68px;}
+.screen{padding:3vw 4vw}
+.bar{height:35px;font-size:11px}.dots i{width:8px;height:8px}.dots{gap:5px;left:13px}
+pre{font-size:2.23vw}
+.output{justify-content:space-between;min-height:33vw}
+.colors{height:3vw;width:27vw;margin-top:6px}
+.cursor{width:1.5vw;height:2.8vw}
+.features{display:block}
+article+article{margin-top:36px}
+.content{padding:54px 0}
+summary,li{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.actions a{transition:none}}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 18px;margin-top:24px}
+.gallery button{display:block;width:100%;text-align:left;font-size:19px}
+.gallery img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:16px}
+.gallery button:hover img{outline:3px solid var(--accent);outline-offset:4px}
+.gallery a{display:inline-block;padding:10px 0;color:var(--accent);font-size:14px}
+.gallery a:hover{text-decoration:underline}
+
+
+@media(max-width:900px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.gallery a{font-size:12px}}
+@font-face{font-family:Mote;src:url(../fonts/MoteDisplaySC-Web.woff2) format("woff2");font-display:swap}
+:root{--page:min(92%,1380px);--pad:clamp(18px,3vw,52px)}
+header,footer,.content,.rail,.stage,.demo{width:var(--page);margin:auto}
+header{height:78px;position:relative;z-index:2}
+.brand,.wordmark{font:32px/1 Mote,sans-serif}
+.brand img{width:36px}
+nav{color:#c4c7d0}
+.rail,.stage,.content,.demo,footer{border:1px solid var(--line);border-bottom:0}
+.rail,.rights{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px var(--pad);color:#acb0bb;font-size:14px}
+.rail a+a,.rights a{color:var(--accent)}
+.stage{display:grid;grid-template-columns:51% 49%;position:relative}
+.stage:before,.stage:after{content:'';position:absolute;width:13px;height:13px;background:#07080a;border:1px solid #454854;z-index:1}
+.stage:before{left:-8px;top:-8px}.stage:after{right:-8px;bottom:-8px}
+.intro{align-self:center;margin:0;padding:clamp(65px,8vw,130px) var(--pad);text-align:left}
+.intro h1{font-size:clamp(36px,4.7vw,74px);line-height:1.14;letter-spacing:-.04em;text-wrap:balance}
+.intro em{font-style:normal;color:var(--accent)}
+.intro strong{color:#979ca9;letter-spacing:-.05em}
+.intro p{max-width:26em;margin:28px 0;color:#b6bac4;line-height:1.75;font-size:clamp(15px,1.32vw,19px)}
+.actions{justify-content:flex-start;flex-wrap:wrap}
+.matrix{display:grid;grid-template-columns:repeat(11,1fr);border-left:1px solid var(--line);background:#050608}
+.matrix i{border-right:1px dashed #21242d;border-bottom:1px dashed #21242d;display:grid;padding:9%}
+.matrix i[style]:before{content:'';background:linear-gradient(var(--angle),#091e1d,#217e70 46%,var(--brand))}
+.demo{padding:clamp(26px,4vw,70px) 0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#17191e calc(10% - 1px) 10%)}
+.demo .terminal{margin:0 auto}
+.content{padding:clamp(42px,6vw,88px) var(--pad)}
+.features{gap:0}
+article{padding:22px;border:1px solid var(--line)}
+article+article{border-left:0}
+.gallery{gap:1px;background:var(--line);border:1px solid var(--line)}
+.gallery>div{background:#07080a;padding:16px}
+dialog{border:1px solid var(--line);padding:0;background:#08090a;width:min(94vw,155vh)}
+dialog::backdrop{background:#000d}
+dialog img{width:100%;display:block}
+dialog button{position:absolute;right:8px;top:8px;color:white;background:#0009;width:40px;height:40px;font-size:26px}
+footer{display:grid;grid-template-columns:1fr 1fr}
+.links{display:grid;grid-template-columns:repeat(2,1fr)}
+.links a{padding:24px var(--pad);border-right:1px solid var(--line);border-bottom:1px solid var(--line);color:#b6bac4}
+.wordmark{display:grid;place-items:center;font-size:clamp(30px,5vw,76px);background:radial-gradient(#443975 1px,transparent 1px) 0 0/8px 8px;border-bottom:1px solid var(--line);min-height:160px}
+.rights{grid-column:1/-1;line-height:1.65}.rights a{white-space:nowrap}
+@media(max-width:900px){nav{gap:12px}.actions a{padding:0 12px}}
+@media(max-width:780px){
+header{height:66px}.stage,footer{grid-template-columns:1fr}
+.intro{padding:44px var(--pad) 36px}.intro h1{font-size:clamp(35px,8vw,55px)}
+.matrix{aspect-ratio:1.65;border-left:0;border-top:1px solid var(--line)}
+.rail,.rights{font-size:12px;flex-wrap:wrap}
+.gallery{grid-template-columns:1fr}
+article+article{border:1px solid var(--line);border-top:0;margin:0}
+.links a{padding:18px}
+.brand{font-size:25px}
+}
+
+.intro h1,.content h2,nav,.links,.design-intro h1{font-family:Mote,"PingFang SC","Microsoft YaHei",sans-serif;font-weight:400;font-synthesis:none}
+.intro h1{font-size:clamp(38px,6.2vw,94px);line-height:1.15;letter-spacing:0}
+.intro strong{font-weight:400;font-size:.84em;letter-spacing:0}
+.content h2{letter-spacing:0}
+nav,.links{font-size:17px}
+:lang(en) .intro h1{font-size:clamp(32px,4.1vw,62px)}
+@media(max-width:780px){.intro h1{font-size:12vw}:lang(en) .intro h1{font-size:7.8vw}}
+.page-intro{width:min(86%,1100px);margin:60px auto 72px}
+.page-intro small{letter-spacing:.12em;color:var(--accent)}
+.page-intro h1{font:clamp(38px,8vw,104px)/1.15 Mote,sans-serif;letter-spacing:0;font-weight:400}
+.page-intro p{margin-top:20px;line-height:1.7;color:#dddce9;max-width:64ch}
+.progress-page{--state-ready:#70D6BC;--state-preview:#9a90ff;--state-active:#ffbd73;--state-verify:#83c8ff;--state-planned:#7a7f90}
+.progress-page [data-state="ready"]{--state:var(--state-ready)}
+.progress-page [data-state="preview"]{--state:var(--state-preview)}
+.progress-page [data-state="active"]{--state:var(--state-active)}
+.progress-page [data-state="verify"]{--state:var(--state-verify)}
+.progress-page [data-state="planned"]{--state:var(--state-planned)}
+.progress-page .progress-rail{position:static;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:auto;margin:0;padding:0;gap:0;color:inherit;font-size:inherit;font-weight:inherit;border:1px solid var(--line);background:#090a0e}
+.progress-page .progress-rail a{position:relative;display:flex;flex-direction:column;gap:10px;padding:18px 16px 16px;border-left:1px solid var(--line);color:#b6bac4;transition:background .18s ease}
+.progress-page .progress-rail a:first-child{border-left:0}
+.progress-page .progress-rail a::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:var(--state);opacity:.85}
+.progress-page .progress-rail a span{font:600 11px/1 Mote,sans-serif;letter-spacing:.1em;color:var(--state)}
+.progress-page .progress-rail a b{font-size:14px;line-height:1.35;font-weight:600;color:var(--ink)}
+.progress-page .progress-rail a:hover{background:#11131a}
+.progress-page .progress-rail a:hover b{color:var(--accent)}
+.progress-page .progress-rail a:focus-visible{outline-offset:-3px;z-index:1}
+.progress-page .goal-band{display:grid;grid-template-columns:minmax(220px,.9fr) 2.1fr;margin-top:28px;border:1px solid var(--line);background:#090a0e}
+.progress-page .goal-label{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:24px 26px;border-right:1px solid var(--line);background:linear-gradient(135deg,rgba(154,144,255,.09),transparent 62%)}
+.progress-page .goal-label small{font:600 12px/1 Mote,sans-serif;letter-spacing:.12em;color:var(--accent)}
+.progress-page .goal-label strong{font-size:clamp(20px,2vw,28px);font-weight:500;letter-spacing:-.02em;color:var(--ink)}
+.progress-page .goal-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;margin:0;padding:0}
+.progress-page .goal-list li{display:flex;flex-direction:column;gap:10px;padding:24px 20px;border-left:1px solid var(--line)}
+.progress-page .goal-list li:first-child{border-left:0}
+.progress-page .goal-list b{font:600 12px/1 Mote,sans-serif;letter-spacing:.08em;color:var(--brand)}
+.progress-page .goal-list span{font-size:15px;line-height:1.4;font-weight:600;color:var(--ink)}
+.progress-page .roadmap{list-style:none;margin:28px 0 0;padding:0;border:1px solid var(--line);border-bottom:0;background:#08090c}
+.progress-page .roadmap li.roadmap-item{display:grid;grid-template-columns:84px minmax(0,1fr) 300px;align-items:stretch;gap:0;padding:0;border-top:1px solid var(--line);scroll-margin-top:24px;transition:background .18s ease}
+.progress-page .roadmap li.roadmap-item:first-child{border-top:0}
+.progress-page .roadmap li.roadmap-item:hover{background:#0c0e13}
+.progress-page .roadmap-index{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;padding:26px 0 0;border-right:1px solid var(--line);font:400 36px/1 Mote,"PingFang SC",sans-serif;color:var(--state);letter-spacing:-.02em;background:linear-gradient(180deg,rgba(255,255,255,.025),transparent)}
+.progress-page .roadmap-index::after{content:'';width:7px;height:7px;background:var(--state)}
+.progress-page .roadmap-main{padding:26px 28px 28px;min-width:0}
+.progress-page .roadmap-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.progress-page .roadmap-head h2{margin:0;font:600 clamp(19px,1.7vw,24px)/1.35 Mote,"PingFang SC",sans-serif;letter-spacing:-.015em;color:var(--ink)}
+.progress-page .roadmap-status{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;margin-top:2px;padding:6px 10px;border:1px solid var(--state);color:var(--state);font:600 12px/1 Mote,sans-serif;letter-spacing:.04em;white-space:nowrap}
+.progress-page .roadmap-status::before{content:'';width:6px;height:6px;background:var(--state)}
+.progress-page .roadmap-item[data-state="planned"] .roadmap-status{border-style:dashed}
+.progress-page .roadmap-main p{margin-top:12px;max-width:62ch;color:#aeb3bd;line-height:1.75;font-size:15px}
+.progress-page .roadmap-art{display:grid;place-items:center;padding:16px;border-left:1px solid var(--line);background:repeating-linear-gradient(90deg,transparent 0 23px,rgba(255,255,255,.025) 23px 24px),repeating-linear-gradient(0deg,transparent 0 23px,rgba(255,255,255,.025) 23px 24px);color:var(--state)}
+.progress-page .roadmap-art svg{display:block;width:100%;max-width:260px;height:auto}
+.progress-page .progress-note{margin-top:28px;color:#8f94a3;font-size:14px}
+.progress-page .roadmap-art svg{transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.progress-page .roadmap-item:hover .roadmap-art svg{transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){.progress-page .roadmap-art svg{transition:none}}
+@media(max-width:980px){
+.progress-page .progress-rail{grid-template-columns:repeat(3,minmax(0,1fr))}
+.progress-page .progress-rail a:nth-child(4){border-left:0}
+.progress-page .progress-rail a:nth-child(n+4){border-top:1px solid var(--line)}
+.progress-page .goal-band{grid-template-columns:1fr}
+.progress-page .goal-label{border-right:0;border-bottom:1px solid var(--line)}
+.progress-page .goal-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.progress-page .goal-list li:nth-child(3){border-left:0;border-top:1px solid var(--line)}
+.progress-page .goal-list li:nth-child(4){border-top:1px solid var(--line)}
+.progress-page .roadmap li.roadmap-item{grid-template-columns:64px minmax(0,1fr)}
+.progress-page .roadmap-art{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);justify-items:start;padding:18px 24px}
+.progress-page .roadmap-art svg{max-width:220px}
+}
+@media(max-width:620px){
+.progress-page .progress-rail{grid-template-columns:repeat(2,minmax(0,1fr))}
+.progress-page .progress-rail a:nth-child(odd){border-left:0}
+.progress-page .progress-rail a:nth-child(n+3){border-top:1px solid var(--line)}
+.progress-page .progress-rail a:nth-child(4){border-left:1px solid var(--line)}
+.progress-page .goal-list{grid-template-columns:1fr}
+.progress-page .goal-list li{border-left:0;border-top:1px solid var(--line)}
+.progress-page .goal-list li:first-child{border-top:0}
+.progress-page .roadmap li.roadmap-item{grid-template-columns:1fr}
+.progress-page .roadmap-index{flex-direction:row;justify-content:flex-start;align-items:center;gap:12px;padding:20px 20px 0;border-right:0;font-size:28px}
+.progress-page .roadmap-main{padding:14px 20px 20px}
+.progress-page .roadmap-head{flex-direction:column;gap:12px}
+.progress-page .roadmap-art{grid-column:1;border-left:0;border-top:1px solid var(--line);padding:18px 20px 22px}
+}
+@media(max-width:780px){.page-intro{margin:36px auto 48px}}
+
+.home-innovation-head{max-width:720px;margin-bottom:28px}
+.home-innovation-head small{display:block;letter-spacing:.12em;color:var(--accent);font-size:12px}
+.home-innovation-head h2{margin:8px 0 12px;font:clamp(26px,3vw,40px)/1.2 Mote,"PingFang SC",sans-serif;letter-spacing:-.01em}
+.home-innovation-head p{color:#aeb3bd;line-height:1.8;max-width:66ch}
+.home-innovation .features article{position:relative;padding-top:24px}
+.home-innovation-num{display:inline-block;font:600 11px/1 Mote,sans-serif;letter-spacing:.1em;color:var(--brand);margin-bottom:10px}
+.home-innovation .features h3{margin:0 0 8px}
+.home-innovation-link{display:inline-flex;margin-top:22px;padding:12px 16px;border:1px solid var(--line);color:var(--accent);font-weight:600}
+.home-innovation-link:hover{border-color:var(--accent);background:#11131a}
+
+.innovation-page{padding-top:clamp(42px,6vw,88px)}
+.innovation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.innovation-card{--tone:#9a90ff;display:flex;flex-direction:column;gap:16px;padding:22px 24px;background:#08090c;transition:background .18s ease}
+.innovation-card[data-tone="ready"]{--tone:#70D6BC}
+.innovation-card[data-tone="preview"]{--tone:#9a90ff}
+.innovation-card[data-tone="verify"]{--tone:#83c8ff}
+.innovation-card[data-tone="active"]{--tone:#ffbd73}
+.innovation-card:hover{background:#0c0e13}
+.innovation-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.innovation-index{font:400 26px/1 Mote,sans-serif;color:var(--tone);letter-spacing:-.02em}
+.innovation-status{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--tone);color:var(--tone);padding:5px 8px;font:600 11px/1.2 Mote,"PingFang SC",sans-serif;letter-spacing:.02em;text-align:right}
+.innovation-status::before{content:'';width:5px;height:5px;background:var(--tone);flex:none}
+.innovation-body{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:18px;align-items:start}
+.innovation-copy h2{margin:0;font:600 clamp(18px,1.5vw,21px)/1.35 Mote,"PingFang SC",sans-serif;letter-spacing:-.01em;color:var(--ink)}
+.innovation-copy p{margin-top:10px;color:#b4b8c3;font-size:14px;line-height:1.7;max-width:none}
+.innovation-copy ul{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.innovation-copy li{display:block;position:relative;padding:0 0 0 14px;color:#9da2ae;font-size:13px;line-height:1.55}
+.innovation-copy li::before{content:'';position:absolute;left:0;top:.62em;width:4px;height:4px;background:var(--tone)}
+.innovation-art{color:var(--tone);opacity:.9}
+.innovation-art svg{display:block;width:100%;height:auto;max-width:100px}
+.innovation-ladder{margin-top:28px;border:1px solid var(--line);background:#090a0e}
+.innovation-ladder-head{padding:24px 26px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,rgba(112,214,188,.06),transparent 60%)}
+.innovation-ladder-head h2{margin:0;font:600 clamp(20px,2vw,26px)/1.3 Mote,"PingFang SC",sans-serif;letter-spacing:-.01em}
+.innovation-ladder-head p{margin-top:8px;color:#aeb3bd;line-height:1.7;max-width:70ch;font-size:14px}
+.innovation-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.innovation-steps li{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:18px 18px 20px;border-left:1px solid var(--line);position:relative}
+.innovation-steps li:first-child{border-left:0}
+.innovation-steps b{font:600 11px/1 Mote,sans-serif;letter-spacing:.08em;color:var(--brand)}
+.innovation-steps span{font-size:14px;line-height:1.4;font-weight:600}
+.innovation-steps li:not(:last-child)::after{content:'→';position:absolute;right:-8px;top:50%;transform:translateY(-50%);color:#7a7f90;font-size:12px;background:#090a0e;padding:2px 0;z-index:1}
+.innovation-note{margin-top:24px;color:#8f94a3;font-size:14px}
+.innovation-note a{color:var(--accent)}
+@media(max-width:980px){
+.innovation-grid{grid-template-columns:1fr}
+.innovation-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+.innovation-steps li:nth-child(4){border-left:0}
+.innovation-steps li:nth-child(n+4){border-top:1px solid var(--line)}
+.innovation-steps li:nth-child(3)::after,.innovation-steps li:nth-child(4)::after{display:none}
+}
+@media(max-width:620px){
+.innovation-card{padding:18px}
+.innovation-body{grid-template-columns:1fr}
+.innovation-art svg{max-width:84px}
+.innovation-steps{grid-template-columns:1fr}
+.innovation-steps li{border-left:0!important;border-top:1px solid var(--line)}
+.innovation-steps li:first-child{border-top:0}
+.innovation-steps li::after{display:none}
+}
+@media(max-width:780px){.home-innovation .features article{padding:20px}}
+@media(max-width:780px){
+nav{gap:16px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="gh" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1 1.9 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0C17.3 4.9 18.3 5.2 18.3 5.2c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+</defs></svg>
+<main>
+<section class="hero" id="home">
+<header>
+<a class="brand" href="../index.html"><img src="../mote.svg" alt="">Mote</a>
+<nav id="nav"><a href="../index.html">Overview</a><a href="../desktop.html">Desktop</a><a href="../innovation.html" aria-current="page">Innovations</a><a href="../design.html">Design</a><a href="../progress.html">Progress</a><a href="../faq.html">FAQ</a></nav>
+<div class="tools">
+<a id="lang" href="../innovation.html" hreflang="zh-CN" aria-label="Switch to Chinese"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><span>中文</span></a>
+<a href="https://github.com/MotelinuxOS" aria-label="GitHub"><svg><use href="#gh"/></svg></a>
+<button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 7h20M2 17h20"/></svg></button>
+</div>
+</header>
+
+<div class="page-intro">
+<small>INNOVATIONS</small>
+<h1>A lightweight desktop built for daily use</h1>
+<p>These innovations come from implemented code, interactive prototypes and explicit architecture rules in the repository. Items without Arch, VM or real-hardware acceptance are not considered released.</p>
+</div>
+</section>
+
+<section class="content innovation-page" id="innovation">
+<div class="innovation-grid">
+<article class="innovation-card" id="i-offline" data-tone="verify">
+<div class="innovation-head"><span class="innovation-index">01</span><span class="innovation-status">Local tests passing · UEFI VM pending</span></div>
+<div class="innovation-body">
+<div class="innovation-copy">
+<h2>Offline-first install with a trust chain</h2>
+<p>By default it installs from a read-only root image inside the Live USB without requiring a network; online pacstrap is only an explicit advanced mode.</p>
+<ul>
+<li>The install plan binds source digest, signed manifest and stable target-disk identity</li>
+<li>Corrupt images, bad signatures, device changes, low capacity and replayed confirmation are rejected before the first write</li>
+<li>Read-only probing excludes install media, mounted disks, disks with partitions or signatures, and unknown devices</li>
+</ul>
+</div>
+<div class="innovation-art" aria-hidden="true"><svg viewBox="0 0 120 96" aria-hidden="true">
+<rect x="12" y="12" width="96" height="72" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".45"/>
+<circle cx="60" cy="46" r="22" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="60" cy="46" r="4" fill="currentColor"/>
+<path d="M60 24v8M60 60v8M38 46h8M74 46h8" stroke="currentColor" stroke-width="1.4"/>
+<path d="M46 76l7 7 15-16" fill="none" stroke="currentColor" stroke-width="1.6"/>
+<rect x="76" y="20" width="8" height="8" fill="currentColor" opacity=".35"/>
+<rect x="88" y="20" width="8" height="8" fill="currentColor" opacity=".7"/>
+</svg></div>
+</div>
+</article>
+<article class="innovation-card" id="i-config" data-tone="ready">
+<div class="innovation-head"><span class="innovation-index">02</span><span class="innovation-status">Local tests passing</span></div>
+<div class="innovation-body">
+<div class="innovation-copy">
+<h2>A verifiable interface for desktop settings</h2>
+<p>mote-config is a fixed CLI adapter for desktop settings; Settings and AI assistants share one schema to safely read and write per-user configuration.</p>
+<ul>
+<li>schema / get / set / unset / validate / diff, with --json and --dry-run</li>
+<li>Covers appearance, launcher, wallpaper and boot splash; writes keep unknown lines, back up first, replace atomically and stay 0600</li>
+<li>No daemon and no privilege by default; system boot-splash changes go through explicit pkexec authorization</li>
+</ul>
+</div>
+<div class="innovation-art" aria-hidden="true"><svg viewBox="0 0 120 96" aria-hidden="true">
+<rect x="12" y="12" width="96" height="72" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".45"/>
+<path d="M24 28h72M24 46h72M24 64h72" stroke="currentColor" opacity=".35"/>
+<rect x="38" y="24" width="18" height="8" fill="currentColor"/>
+<rect x="68" y="42" width="18" height="8" fill="currentColor"/>
+<rect x="30" y="60" width="18" height="8" fill="currentColor" opacity=".7"/>
+<path d="M24 84h26M64 84h32" stroke="currentColor" stroke-width="1.5"/>
+<rect x="58" y="80" width="6" height="8" fill="currentColor"/>
+</svg></div>
+</div>
+</article>
+<article class="innovation-card" id="i-visual" data-tone="preview">
+<div class="innovation-head"><span class="innovation-index">03</span><span class="innovation-status">Design system in place · desktop acceptance pending</span></div>
+<div class="innovation-body">
+<div class="innovation-copy">
+<h2>Mote Grid visual system and complete Chinese type</h2>
+<p>Not a theme layered over an upstream desktop: right angles, a 1px grid, icons, cursors, wallpapers, boot art and the website all share the Mote Grid language.</p>
+<ul>
+<li>Mote Display SC 0.4 covers 6763 GB2312 Hanzi, 95 printable ASCII characters plus punctuation and arrows; the whole site uses it</li>
+<li>Crystal icons, cursors and 1080p/4K wallpapers are downloadable on their own; the system bundles Mote Grid and Mote Design wallpapers</li>
+<li>Six accent colours, light/dark modes and reduced motion share one appearance contract</li>
+</ul>
+</div>
+<div class="innovation-art" aria-hidden="true"><svg viewBox="0 0 120 96" aria-hidden="true">
+<rect x="12" y="12" width="96" height="72" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".45"/>
+<g stroke="currentColor" opacity=".25">
+<path d="M36 12v72M60 12v72M84 12v72M12 36h96M12 60h96"/>
+</g>
+<g transform="translate(42 25) scale(1.15)">
+<path d="M8 4H24L32 16 24 28H8L0 16Z M7 10H11L16 15 21 10H25V22H21V16L16 21 11 16V22H7Z" fill="currentColor" fill-rule="evenodd"/>
+</g>
+<path d="M84 72h12M90 66v12" stroke="currentColor" stroke-width="1.5"/>
+</svg></div>
+</div>
+</article>
+<article class="innovation-card" id="i-boot" data-tone="verify">
+<div class="innovation-head"><span class="innovation-index">04</span><span class="innovation-status">Local checks passing · Arch testing pending</span></div>
+<div class="innovation-body">
+<div class="innovation-copy">
+<h2>Boot art and coherent desktop defaults</h2>
+<p>From boot to login, wallpaper, lock screen, panel, launcher, notifications and terminal, Mote connects the default experience with a small set of configs.</p>
+<ul>
+<li>The Plymouth boot animation uses only the script plugin and a few small sprites, with no full-screen bitmap</li>
+<li>Labwc, Ironbar, Fuzzel, Mako and Foot defaults share right angles, hairlines and colours, without polling panel modules</li>
+<li>mote-wallpaper reuses swaybg to switch wallpapers, the lock screen follows automatically, and only its own process is replaced</li>
+</ul>
+</div>
+<div class="innovation-art" aria-hidden="true"><svg viewBox="0 0 120 96" aria-hidden="true">
+<rect x="12" y="12" width="96" height="72" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".45"/>
+<g transform="translate(51 26) scale(.56)">
+<path d="M8 4H24L32 16 24 28H8L0 16Z M7 10H11L16 15 21 10H25V22H21V16L16 21 11 16V22H7Z" fill="currentColor" fill-rule="evenodd"/>
+</g>
+<g fill="currentColor">
+<rect x="38" y="70" width="5" height="10" opacity=".35"/>
+<rect x="47" y="66" width="5" height="14" opacity=".55"/>
+<rect x="56" y="62" width="5" height="18"/>
+<rect x="65" y="66" width="5" height="14" opacity=".55"/>
+<rect x="74" y="70" width="5" height="10" opacity=".35"/>
+</g>
+</svg></div>
+</div>
+</article>
+<article class="innovation-card" id="i-light" data-tone="preview">
+<div class="innovation-head"><span class="innovation-index">05</span><span class="innovation-status">Architecture baseline · prototypes and outer baseline ready</span></div>
+<div class="innovation-body">
+<div class="innovation-copy">
+<h2>An event-driven desktop that starts on demand</h2>
+<p>Power and memory come first: idle CPU should approach zero, resident processes must not poll, components start on demand, and UI is native Rust with CPUI.</p>
+<ul>
+<li>No Electron, persistent WebView or heavy shell; anything D-Bus, socket or explicit launch can handle stays off until needed</li>
+<li>Desktop components listen to Wayland, D-Bus, inotify and system events instead of timer polling</li>
+<li>HP t628 class (Celeron J1900 / 4GB / 1080p) is the minimum target; an outer non-Arch baseline exists for the minimal upstream stack, self-built components await formal measurement</li>
+</ul>
+</div>
+<div class="innovation-art" aria-hidden="true"><svg viewBox="0 0 120 96" aria-hidden="true">
+<rect x="12" y="12" width="96" height="72" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".45"/>
+<rect x="24" y="26" width="60" height="34" fill="none" stroke="currentColor" opacity=".7"/>
+<path d="M24 34h60" stroke="currentColor" opacity=".35"/>
+<path d="M32 52l10-10 8 6 12-14 14 12 12-8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="82" cy="44" r="3" fill="currentColor"/>
+<rect x="24" y="70" width="44" height="4" opacity=".55" fill="currentColor"/>
+<rect x="76" y="70" width="20" height="4" fill="currentColor"/>
+</svg></div>
+</div>
+</article>
+<article class="innovation-card" id="i-reuse" data-tone="ready">
+<div class="innovation-head"><span class="innovation-index">06</span><span class="innovation-status">Architecture rule</span></div>
+<div class="innovation-body">
+<div class="innovation-copy">
+<h2>Upstream first, self-build only when it pays off</h2>
+<p>Mote does not rewrite the kernel, compositor, package manager, login authentication or audio/network stacks; it uses Arch upstream first and adds thin glue for a consistent experience.</p>
+<ul>
+<li>Decision ladder: official upstream → configuration/theming → thin wrapper → minimal fork → self-build only after measured gain</li>
+<li>Labwc, Ironbar, Fuzzel, Mako, greetd and swaylock stay replaceable; shortcuts and panels do not hardcode one app</li>
+<li>One launcher entry follows MOTE_LAUNCHER → saved choice → auto selection, and a cancel never opens a second launcher</li>
+</ul>
+</div>
+<div class="innovation-art" aria-hidden="true"><svg viewBox="0 0 120 96" aria-hidden="true">
+<rect x="12" y="12" width="96" height="72" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".45"/>
+<rect x="24" y="26" width="22" height="18" fill="currentColor" fill-opacity=".15" stroke="currentColor"/>
+<rect x="52" y="26" width="18" height="18" fill="none" stroke="currentColor" opacity=".7"/>
+<rect x="76" y="26" width="18" height="18" fill="none" stroke="currentColor" opacity=".45"/>
+<rect x="24" y="54" width="38" height="18" fill="none" stroke="currentColor" opacity=".7"/>
+<rect x="70" y="54" width="24" height="18" fill="currentColor" fill-opacity=".12" stroke="currentColor"/>
+<path d="M24 84h68" stroke="currentColor" opacity=".35"/>
+<path d="M86 80l6 4-6 4" fill="none" stroke="currentColor" stroke-width="1.3"/>
+</svg></div>
+</div>
+</article>
+<article class="innovation-card" id="i-arch" data-tone="verify">
+<div class="innovation-head"><span class="innovation-index">07</span><span class="innovation-status">Local tests passing · CI pending</span></div>
+<div class="innovation-body">
+<div class="innovation-copy">
+<h2>Native Arch rolling updates and a curated software catalogue</h2>
+<p>System updates still go only through native pacman -Syu; Mote maintains just its own packages and catalogue data, with no separate update daemon or third-party mirror.</p>
+<ul>
+<li>Official core/extra repositories, native pacman and systemd stay untouched; AUR and Flatpak are not forced</li>
+<li>mote-catalog is the single source for installer selection, the software centre and the signed Mote repo; pending entries cannot be installed</li>
+<li>The software centre shows pacman metadata and a transaction preview, calling native pacman through polkit only after confirmation</li>
+</ul>
+</div>
+<div class="innovation-art" aria-hidden="true"><svg viewBox="0 0 120 96" aria-hidden="true">
+<rect x="12" y="12" width="96" height="72" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".45"/>
+<rect x="24" y="24" width="72" height="38" fill="none" stroke="currentColor" opacity=".75"/>
+<path d="M33 36l5 4-5 4M44 44h24M78 36h8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<g fill="currentColor">
+<rect x="24" y="72" width="16" height="4"/>
+<rect x="45" y="72" width="16" height="4" opacity=".6"/>
+<rect x="66" y="72" width="16" height="4" opacity=".6"/>
+<rect x="87" y="72" width="9" height="4" opacity=".85"/>
+</g>
+</svg></div>
+</div>
+</article>
+<article class="innovation-card" id="i-privacy" data-tone="active">
+<div class="innovation-head"><span class="innovation-index">08</span><span class="innovation-status">Design constraint · continuously verified</span></div>
+<div class="innovation-body">
+<div class="innovation-copy">
+<h2>Local-first, least privilege and no background telemetry</h2>
+<p>The desktop needs no account server; settings live in XDG user directories, regular components do not hold root, and diagnostics are local and redacted by default.</p>
+<ul>
+<li>No background telemetry or persistent update daemon; the local desktop needs no Mote account or network</li>
+<li>The installer GUI is unprivileged and rechecks disk and source after authorization and before writing; passwords travel only through stdin, never argv, environment or logs</li>
+<li>Writes stay inside the current user directory and keep backups on failure; rescue is read-only by default and does not auto-repair or rewrite disks</li>
+</ul>
+</div>
+<div class="innovation-art" aria-hidden="true"><svg viewBox="0 0 120 96" aria-hidden="true">
+<rect x="12" y="12" width="96" height="72" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".45"/>
+<rect x="46" y="42" width="28" height="24" fill="currentColor" fill-opacity=".12" stroke="currentColor"/>
+<path d="M52 42v-7a8 8 0 0 1 16 0v7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<path d="M60 49v8" stroke="currentColor" stroke-width="1.8"/>
+<path d="M24 28h18M24 36h12M78 66h18M84 74h12" stroke="currentColor" opacity=".5"/>
+</svg></div>
+</div>
+</article>
+</div>
+<section class="innovation-ladder" aria-label="How we decide to build our own">
+<div class="innovation-ladder-head">
+<h2>How we decide to build our own</h2>
+<p>Every component passes the same filter: reuse when possible, and self-build only when measurement on the minimum hardware shows a clear gain.</p>
+</div>
+<ol class="innovation-steps">
+<li><b>01</b><span>Official upstream</span></li>
+<li><b>02</b><span>Config / theming</span></li>
+<li><b>03</b><span>Thin wrapper / plugin</span></li>
+<li><b>04</b><span>Minimal fork</span></li>
+<li><b>05</b><span>Self-build after measurement</span></li>
+</ol>
+</section>
+<p class="innovation-note">Current status and unaccepted boundaries for each item are kept up to date on the progress page. <a href="../progress.html">Progress →</a></p>
+</section>
+</main>
+<footer>
+<div class="links">
+<a href="../desktop.html">Desktop</a><a href="../innovation.html">Innovations</a>
+<a href="../design.html">Design</a><a href="../progress.html">Progress</a>
+<a href="../faq.html">FAQ</a><a href="https://github.com/MotelinuxOS">GitHub ↗</a>
+</div>
+<a class="wordmark" href="../index.html">Mote Linux</a>
+<div class="rights"><span>New Mote work: internal use permitted. Sales, commercial preinstallation and paid redistribution require permission. Legacy and third-party licenses remain unchanged.</span><a href="../MOTE-LICENSE.txt">Terms ↗</a></div>
+</footer>
+<script>
+const variants=["   ▄████████▄\n  ██▀▀████▀▀██\n▄███   ▀▀   ███▄\n▀███  ▄  ▄  ███▀\n  ██▄▄████▄▄██\n   ▀████████▀", "       .################.\n      ####################\n    .######################.\n   .###     ^######^     ###.\n  #####       ^##^       #####\n.######                  ######.\n^######    #.      .#    ######^\n  #####    ###.  .###    #####\n   ^###    ##########    ###^\n    ^######################^\n      ####################\n       ^################^"];
+const $ = id => document.getElementById(id);
+const menu = $('menu');
+function toggleMenu(show) {
+  menu.setAttribute('aria-expanded',String(show));
+  $('nav').classList.toggle('open',show);
+}
+menu.onclick=()=>toggleMenu(menu.getAttribute('aria-expanded')!=='true');
+document.addEventListener('click',e=>{if(!menu.contains(e.target))toggleMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)});
+const lang=$('lang');
+if (lang) {
+  lang.addEventListener('click',()=>{
+    const url=new URL(lang.href,location.href);
+    url.hash=location.hash;
+    lang.href=url.href;
+  });
+}
+const mark=$('mark');
+if (mark) {
+  variants.unshift(mark.textContent);
+  let current=0;
+  $('switch').onclick=()=>{
+    current=(current+1)%variants.length;
+    mark.textContent=variants[current];
+    mark.classList.toggle('small',current===1);
+    $('command').textContent=['fastfetch','mote-fetch small','mote-fetch ascii'][current];
+  };
+}
+
+customElements.define('mote-gallery', class extends HTMLElement {
+  connectedCallback() {
+    const dialog = this.querySelector('dialog');
+    dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
+    this.querySelectorAll('[data-art]').forEach(button => {
+      button.onclick = () => {
+        dialog.querySelector('img').src = button.querySelector('img').src;
+        dialog.showModal();
+      };
+    });
+  }
+});
+</script>
+</body></html>
