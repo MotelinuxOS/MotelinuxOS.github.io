@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import path from 'node:path';
 import {renderWalls} from './src/sections/walls.mjs';
 import {renderDesign, version} from './src/sections/design.mjs';
+import {renderProgress} from './src/sections/progress.mjs';
 import {
   LANGUAGES, LANG_META, loadDictionary, validateDictionaries, translator, escapeHtml, fillTemplate
 } from './src/i18n.mjs';
@@ -125,7 +126,8 @@ for (const lang of LANGUAGES) {
       ctx.kicker = escapeHtml(t(`pages.${page}.kicker`));
       ctx.heading = escapeHtml(t(`${page}.title`));
       ctx.lead = escapeHtml(t(`${page}.lead`));
-      body = [fillTemplate(pageTemplate, t, ctx), fillTemplate(section(page), t, ctx)].join('\n');
+      const content = page === 'progress' ? renderProgress(ctx) : fillTemplate(section(page), t, ctx);
+      body = [fillTemplate(pageTemplate, t, ctx), content].join('\n');
     }
     const footer = fillTemplate(footerTemplate, t, ctx);
     const html = `${head}${body}\n${footer}<script>\n${siteJs}</script>\n</body></html>\n`;
