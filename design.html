@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mote Design — 设计资源下载</title>
+<meta name="description" content="下载 Mote Crystal 光标、字体、图标和 4K 壁纸。">
+<link rel="icon" href="mote.svg"><style>
+*{box-sizing:border-box}
+:root{--ink:#102f30;--mint:#70d6bc;--line:#ceddd8;color:var(--ink);background:#f7fcf9;font-family:"Helvetica Neue",Arial,"PingFang SC","Microsoft Yahei",sans-serif;scroll-behavior:smooth}
+body,h1,h2,h3,p,pre,ol{margin:0}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+a,button{color:inherit;text-decoration:none}
+button{border:0;background:none;cursor:pointer;padding:0;font:inherit}
+:focus-visible{outline:3px solid #129878;outline-offset:5px}
+.hero{background:#031828;color:white;position:relative;isolation:isolate;overflow:hidden}
+header,footer,.brand,nav,.tools,.tools>*,.actions,.actions a,.status,.bar,.dots,.output,li,summary{display:flex;align-items:center}
+header,footer{width:min(88%,1240px);margin:auto;justify-content:space-between;height:88px}
+.brand{font-weight:700;font-size:25px;letter-spacing:-1px;gap:9px}
+.brand img{width:40px;filter:brightness(.38) saturate(1.6)}
+nav{gap:36px;font-size:15px;font-weight:500}
+nav a,.tools>*{padding:10px 0}
+nav a:hover,.tools>*:hover,summary:hover,footer a:hover{color:#127865}
+.tools{gap:22px;font-size:14px;font-weight:600}
+.tools>*{gap:7px}
+.tools a svg{width:23px;height:23px}
+#menu{display:none}
+.intro{text-align:center;margin:clamp(34px,6vh,86px) auto 0}
+.status{display:inline-flex;gap:9px;background:#eafff890;border:1px solid #81b8a87a;border-radius:30px;font-size:13px;padding:6px 14px}
+.status i{background:#189876;width:7px;height:7px;border-radius:50%;box-shadow:0 0 0 3px #28ba8c22}
+h1{font-size:clamp(78px,8vw,126px);letter-spacing:-.045em;line-height:1.04;margin:17px 0;color:#0d3031}
+.intro p{font-size:clamp(18px,1.55vw,24px);line-height:1.55;color:#294c4a}
+.actions{margin-top:30px;justify-content:center;gap:14px}
+.actions a{gap:10px;height:50px;padding:0 23px;border-radius:12px;background:#f0fffae6;border:1px solid #aecfc5;font-weight:550;font-size:16px;transition:transform .2s}
+.actions .primary{background:var(--ink);color:white;border-color:var(--ink)}
+.actions a:hover{transform:translateY(-3px)}
+.arrow{width:15px;height:15px}
+.terminal{width:min(650px,91%);margin:clamp(44px,7vh,100px) auto 0;border:1px solid #ffffff50;background:rgba(10,28,32,.95);box-shadow:0 24px 60px #001e245e,0 5px 14px #07262624;border-radius:17px;color:#edf6f5;font:15px/1.45 Menlo,Consolas,monospace;overflow:hidden}
+.bar{height:43px;justify-content:center;position:relative;font:13px Menlo,monospace;color:#bdcecd;background:#ffffff09;border-bottom:1px solid #ffffff12}
+.dots,#switch{position:absolute;left:18px;gap:8px}
+.dots i{width:11px;height:11px;border-radius:50%;background:#fa8179}
+.dots i+i{background:#f8c868}.dots i:last-child{background:#6ed29e}
+#switch{left:auto;right:10px;padding:8px;display:flex}
+#switch:hover{color:var(--mint)}
+.screen{padding:19px 30px}
+.output{justify-content:space-evenly;margin:12px 0;min-height:194px}
+b,pre{color:var(--mint)}
+pre{font:14px/1.08 Menlo,"DejaVu Sans Mono",monospace;white-space:pre;width:32ch;text-align:center}
+pre:not(.small){text-align:left}
+.info{white-space:nowrap}
+.colors{margin-top:12px;height:17px;width:152px;background:linear-gradient(90deg,#3b5359 12.5%,#e99390 0 25%,#80d6b1 0 37.5%,#f2da8c 0 50%,#83b6dd 0 62.5%,#bcaaed 0 75%,#82dbdc 0 87.5%,#e2eeea 0)}
+.cursor{display:inline-block;background:var(--mint);width:9px;height:16px;vertical-align:middle}
+.content,footer{width:min(86%,1100px);margin:auto;padding:84px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(30px,3vw,44px);letter-spacing:-.05em;margin-bottom:34px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:5%}
+article svg{height:34px;width:34px;color:#16735f}
+h3{margin:18px 0 10px;font-size:21px}
+.content p{line-height:1.9;color:#45625f;max-width:680px}
+ol{padding:0}
+li,summary{padding:21px 0;justify-content:space-between;gap:18px}
+li+li,details+details{border-top:1px solid var(--line)}
+li span{color:#146652;white-space:nowrap;font-size:14px}
+summary{cursor:pointer;font-weight:600;font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font-size:24px;font-weight:400}
+details[open] summary:after{content:'−'}
+details p{padding:0 0 20px}
+details a{text-decoration:underline}
+footer{padding:50px 0}
+@media(max-width:850px){
+
+nav{gap:17px}
+}
+@media(max-width:780px){
+header{height:68px;position:relative;z-index:1}
+nav{display:none;position:absolute;top:100%;width:100%;background:#f6fffd;box-shadow:0 8px 30px #09282d22;border-radius:14px;padding:15px;gap:4px}
+nav.open{display:flex;flex-direction:column}
+#menu{display:flex}
+.brand{font-size:22px}.brand img{width:34px}
+.tools{gap:16px}
+
+.intro{margin-top:56px}
+h1{font-size:16vw;margin:19px 0 14px}
+.intro p{font-size:16px;padding:0 18px;text-wrap:balance}
+.actions a{padding:0 16px;height:46px;font-size:14px}
+.terminal{font-size:2.55vw;margin-top:68px;border-radius:12px}
+.screen{padding:3vw 4vw}
+.bar{height:35px;font-size:11px}.dots i{width:8px;height:8px}.dots{gap:5px;left:13px}
+pre{font-size:2.23vw}
+.output{justify-content:space-between;min-height:33vw}
+.colors{height:3vw;width:27vw;margin-top:6px}
+.cursor{width:1.5vw;height:2.8vw}
+.features{display:block}
+article+article{margin-top:36px}
+.content{padding:54px 0}
+summary,li{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.actions a{transition:none}}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 18px;margin-top:24px}
+.gallery button{display:block;width:100%;text-align:left;font-size:19px}
+.gallery img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:16px}
+.gallery button:hover img{outline:3px solid #19826c;outline-offset:4px}
+.gallery a{display:inline-block;padding:10px 0;color:#146652;font-size:14px}
+.gallery a:hover{text-decoration:underline}
+
+
+@media(max-width:900px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.gallery a{font-size:12px}}
+.hero header{position:relative;z-index:2}
+.hero .brand img{filter:none}
+.hero .intro{width:min(88%,1240px);text-align:left;margin:clamp(74px,9vw,150px) auto clamp(110px,13vw,220px)}
+.hero h1{color:white;font-size:clamp(64px,7vw,112px)}
+.hero .intro p{color:#cbebe6;font-size:clamp(16px,1.45vw,24px);max-width:46%}
+.hero .status{background:#10363a;color:#a2fce1}
+.hero .status i,.hero .actions .primary{background:var(--mint);color:var(--ink)}
+.hero .actions{justify-content:flex-start;color:var(--ink)}
+.hero nav a:hover,.hero .tools>*:hover{color:var(--mint)}
+.sculpture{height:auto;position:absolute;z-index:-1;left:calc(50% + min(26vw,390px));top:52%;transform:translate(-50%,-50%);width:min(84%,1480px);mask-image:linear-gradient(90deg,transparent,#000 32%),linear-gradient(transparent,#000 15% 85%,transparent);mask-composite:intersect}
+.demo{background:linear-gradient(#031828 50%,transparent 50%);padding:1px 0}
+.demo .terminal{margin:0 auto}
+.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+mote-gallery{display:block}
+dialog{border:none;padding:0;background:transparent;width:min(94vw,155vh)}
+dialog::backdrop{background:#03151bee}
+dialog img{width:100%;display:block}
+dialog button{position:absolute;right:8px;top:8px;color:white;background:#0007;border-radius:50%;width:40px;height:40px;font-size:26px}
+@media(max-width:850px){
+.hero .intro{margin:48px auto 0;text-align:center}
+.hero .intro p{max-width:none;padding:0}
+.hero .actions{justify-content:center}
+.hero h1{font-size:14vw}
+.sculpture{position:relative;display:block;width:120%;left:-10%;transform:none;mask-composite:add;mask-image:linear-gradient(transparent,#000 17% 83%,transparent)}
+.hero nav.open{color:var(--ink)}
+.gallery{grid-template-columns:1fr}
+}
+@font-face{font-family:Mote;src:url(downloads/0.1.0/MoteDisplay-Regular.ttf) format("truetype");font-display:swap}
+.design-intro{width:min(86%,1100px);margin:60px auto 88px}
+.design-intro small{letter-spacing:.12em;color:var(--mint)}
+.design-intro h1,.type input{font:clamp(38px,8vw,104px)/1.15 Mote,sans-serif;letter-spacing:0}
+.design-intro p{line-height:1.7;color:#d4ece9}
+.get{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:22px;font-weight:600;font-size:15px}
+.get a{padding:11px 0}
+.get a:hover{text-decoration:underline}
+.design-intro .get a:first-child{padding:15px 20px;background:var(--mint);color:var(--ink);border-radius:10px}
+.kit{display:grid;grid-template-columns:1fr 1fr;gap:68px 6%;align-items:center}
+.kit>*{min-width:0;overflow-wrap:anywhere}
+.kit h2{margin:0 0 12px}
+.kit .get{color:#116651;margin-top:10px}
+.sample{display:flex;justify-content:space-evenly;align-items:center;background:#e3f0ef;border-radius:16px;min-height:clamp(160px,19vw,260px)}
+.sample img{width:15%}
+.pointers{cursor:url(design-assets/arrow.svg) 4 3,auto;background:linear-gradient(110deg,#e4f1fb 48%,#c5e3fa)}
+.type{background:#0a2535}
+.type input{width:92%;text-align:center;background:none;border:0;color:#a4dfff;font-size:min(5.4vw,68px)}
+@media(max-width:780px){
+.kit{grid-template-columns:100%;gap:20px}
+.sample:not(:first-child){margin-top:24px}
+.type input{font-size:11vw}
+.design-intro{margin:36px auto 52px}
+}
+</style>
+</head>
+<body data-title="Mote Design — Downloads">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="gh" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1 1.9 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0C17.3 4.9 18.3 5.2 18.3 5.2c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+</defs></svg>
+<main>
+
+<section class="hero" id="home">
+<header>
+<a class="brand" href="index.html#home"><img src="mote.svg" alt="">Mote</a>
+<nav id="nav"><a href="index.html#home" data-en="Overview">概览</a><a href="index.html#desktop" data-en="Desktop">桌面特性</a><a aria-current="page" href="#home" data-en="Design">设计资源</a><a href="index.html#progress" data-en="Progress">开发进度</a><a href="index.html#faq" data-en="FAQ">常见问题</a></nav>
+<div class="tools">
+<button id="lang"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><span data-en="中文">EN</span></button>
+<a href="https://github.com/MotelinuxOS" aria-label="GitHub"><svg><use href="index.html#gh"/></svg></a>
+<button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 7h20M2 17h20"/></svg></button>
+</div>
+</header>
+
+<div class="design-intro">
+<small>CRYSTAL COLLECTION　/　V0.1.0</small>
+<h1>Mote Design</h1>
+<p data-en="Cursors, type, icons and 4K wallpapers. Download what you need, on any desktop.">光标、字体、图标与 4K 壁纸。无需安装 Mote Linux，也能直接使用。</p>
+<div class="get"><a download href="downloads/0.1.0/Mote-Design.zip"><span data-en="Download all · ZIP 7.1 MB">下载全套 · ZIP 7.1 MB</span> ↓</a>
+<a href="downloads/0.1.0/LICENSE" download>MIT</a><a href="downloads/0.1.0/SHA256SUMS" download>SHA256</a></div>
+</div></section>
+<section class="content kit">
+<div class="sample pointers" aria-hidden="true"><img src="design-assets/arrow.svg" alt=""><img src="design-assets/hand.svg" alt=""><img src="design-assets/text.svg" alt=""><img src="design-assets/busy.svg" alt=""><img src="design-assets/wait.svg" alt=""></div>
+<div><h2>Mote Crystal</h2>
+<p data-en="Move over the sample to try the arrow. On Linux, extract the theme into ~/.local/share/icons/ and select Mote Crystal. The experimental Mousecape file includes Arrow and Wait only.">将鼠标移到样例区试用箭头。Linux 解压到 ~/.local/share/icons/ 后选择 Mote Crystal。macOS 用 Mousecape 导入，实验版仅含箭头和等待。</p>
+<div class="get"><a download href="downloads/0.1.0/Mote-Crystal-Linux.tar.gz"><span data-en="Linux · tar.gz">Linux · tar.gz</span> ↓</a><a download href="downloads/0.1.0/Mote-Crystal.cape"><span data-en="macOS · cape">macOS · cape</span> ↓</a></div></div>
+<div class="sample type"><input aria-label="试写 / Type here" spellcheck="false" maxlength="36" value="Mote Linux"></div>
+<div><h2>Mote Display</h2>
+<p data-en="Edit the sample to try this title face. Includes Latin letters, digits and basic punctuation. Double-click the TTF to install.">点击样例试写。标题字体，包含英文字母、数字与部分标点，不含中文。双击 TTF 即可安装。</p>
+<div class="get"><a download href="downloads/0.1.0/MoteDisplay-Regular.ttf"><span data-en="Download font · TTF">下载字体 · TTF</span> ↓</a></div></div>
+<div class="sample icons" aria-hidden="true"><img src="design-assets/mote-files.svg" alt=""><img src="design-assets/mote-terminal.svg" alt=""><img src="design-assets/mote-settings.svg" alt=""><img src="design-assets/mote-store.svg" alt=""></div>
+<div><h2>Crystal Icons</h2>
+<p data-en="Four application icons and four monochrome symbols for design tools. Not a complete desktop theme.">四枚应用图标和四枚单色符号，可直接导入设计工具。不是完整桌面主题。</p>
+<div class="get"><a download href="downloads/0.1.0/Mote-Icons.zip"><span data-en="Get 8 SVGs · ZIP">下载 8 个 SVG · ZIP</span> ↓</a></div></div>
+</section>
+<section class="content" id="walls">
+<h2 data-en="Glass series · Wallpapers">琉璃系列壁纸</h2>
+<mote-gallery>
+<div class="gallery"><div>
+    <button aria-haspopup="dialog" data-art="glacier">
+      <img loading="lazy" src="art/glacier.webp" alt="">
+      <strong data-en="Glacier">冰川</strong>
+    </button>
+    <a href="art/glacier.png" download="Mote-Glacier.png"><span data-en="Download">下载</span> · 3840 × 2160 ↓</a>
+  </div>
+<div>
+    <button aria-haspopup="dialog" data-art="prism">
+      <img loading="lazy" src="art/prism.webp" alt="">
+      <strong data-en="Prism">棱镜</strong>
+    </button>
+    <a href="art/prism.png" download="Mote-Prism.png"><span data-en="Download">下载</span> · 3840 × 2160 ↓</a>
+  </div>
+<div>
+    <button aria-haspopup="dialog" data-art="flare">
+      <img loading="lazy" src="art/flare.webp" alt="">
+      <strong data-en="Flare">焰心</strong>
+    </button>
+    <a href="art/flare.png" download="Mote-Flare.png"><span data-en="Download">下载</span> · 3840 × 2160 ↓</a>
+  </div></div>
+<dialog><form method="dialog"><button aria-label="关闭 / Close">×</button></form><img alt="Mote Linux"></dialog>
+</mote-gallery>
+</section>
+</main>
+<footer><a class="brand" href="#home"><img src="mote.svg" alt="">Mote Linux</a><a href="https://github.com/MotelinuxOS">GitHub <svg class="arrow"><use href="#arrow"/></svg></a></footer>
+<script>
+const variants=["   ▄████████▄\n  ██▀▀████▀▀██\n▄███   ▀▀   ███▄\n▀███  ▄  ▄  ███▀\n  ██▄▄████▄▄██\n   ▀████████▀", "       .################.\n      ####################\n    .######################.\n   .###     ^######^     ###.\n  #####       ^##^       #####\n.######                  ######.\n^######    #.      .#    ######^\n  #####    ###.  .###    #####\n   ^###    ##########    ###^\n    ^######################^\n      ####################\n       ^################^"];
+const $ = id => document.getElementById(id);
+const menu = $('menu');
+function toggleMenu(show) {
+  menu.setAttribute('aria-expanded',String(show));
+  $('nav').classList.toggle('open',show);
+}
+menu.onclick=()=>toggleMenu(menu.getAttribute('aria-expanded')!=='true');
+document.addEventListener('click',e=>{if(!menu.contains(e.target))toggleMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)});
+const title=document.title;
+$('lang').onclick=()=>{
+  const en=document.documentElement.lang!=='en';
+  document.documentElement.lang=en?'en':'zh-CN';
+  document.title=en?document.body.dataset.title || 'Mote Linux — A lightweight Arch-based desktop':title;
+  document.querySelectorAll('[data-en]').forEach(node=>{
+    node.dataset.zh ??= node.textContent;
+    node.textContent=en?node.dataset.en:node.dataset.zh;
+  });
+};
+const mark=$('mark');
+if (mark) {
+  variants.unshift(mark.textContent);
+  let current=0;
+  $('switch').onclick=()=>{
+    current=(current+1)%variants.length;
+    mark.textContent=variants[current];
+    mark.classList.toggle('small',current===1);
+    $('command').textContent=['fastfetch','mote-fetch small','mote-fetch ascii'][current];
+  };
+}
+
+customElements.define('mote-gallery', class extends HTMLElement {
+  connectedCallback() {
+    const dialog = this.querySelector('dialog');
+    dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
+    this.querySelectorAll('[data-art]').forEach(button => {
+      button.onclick = () => {
+        dialog.querySelector('img').src = button.querySelector('img').src;
+        dialog.showModal();
+      };
+    });
+  }
+});
+</script>
+</body></html>

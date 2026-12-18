@@ -12,21 +12,23 @@ const title=document.title;
 $('lang').onclick=()=>{
   const en=document.documentElement.lang!=='en';
   document.documentElement.lang=en?'en':'zh-CN';
-  document.title=en?'Mote Linux — A lightweight Arch-based desktop':title;
+  document.title=en?document.body.dataset.title || 'Mote Linux — A lightweight Arch-based desktop':title;
   document.querySelectorAll('[data-en]').forEach(node=>{
     node.dataset.zh ??= node.textContent;
     node.textContent=en?node.dataset.en:node.dataset.zh;
   });
 };
 const mark=$('mark');
-variants.unshift(mark.textContent);
-let current=0;
-$('switch').onclick=()=>{
-  current=(current+1)%variants.length;
-  mark.textContent=variants[current];
-  mark.classList.toggle('small',current===1);
-  $('command').textContent=['fastfetch','mote-fetch small','mote-fetch ascii'][current];
-};
+if (mark) {
+  variants.unshift(mark.textContent);
+  let current=0;
+  $('switch').onclick=()=>{
+    current=(current+1)%variants.length;
+    mark.textContent=variants[current];
+    mark.classList.toggle('small',current===1);
+    $('command').textContent=['fastfetch','mote-fetch small','mote-fetch ascii'][current];
+  };
+}
 
 customElements.define('mote-gallery', class extends HTMLElement {
   connectedCallback() {
