@@ -1,0 +1,8 @@
+# Mote Linux website
+
+Static GitHub Pages site. Run `npm run build` with Node.js 20+ and commit the generated index.html alongside sources. No dependency installation or runtime server required.
+
+- Page structure: build.mjs, HTML sections in src/sections. Use data-en on leaf elements for translations.
+- Interaction: site.js, including the native mote-gallery Web Component.
+- Wallpaper metadata: src/catalog.mjs. Supply art/<id>.webp for previews and art/<id>.png for 4K downloads.
+- To regenerate the glass series from mote.svg, run `node src/art.mjs`, then use rsvg-convert for PNG and pipe its 1600px-wide output to cwebp for previews.

@@ -12,10 +12,11 @@
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
 </defs></svg>
 <main>
+
 <section class="hero" id="home">
 <header>
 <a class="brand" href="#home"><img src="mote.svg" alt="">Mote</a>
-<nav id="nav"><a href="#home" data-en="Overview">概览</a><a href="#desktop" data-en="Desktop">桌面特性</a><a href="#progress" data-en="Progress">开发进度</a><a href="#faq" data-en="FAQ">常见问题</a></nav>
+<nav id="nav"><a href="#home" data-en="Overview">概览</a><a href="#desktop" data-en="Desktop">桌面特性</a><a href="#walls" data-en="Wallpapers">壁纸</a><a href="#progress" data-en="Progress">开发进度</a><a href="#faq" data-en="FAQ">常见问题</a></nav>
 <div class="tools">
 <button id="lang"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><span data-en="中文">EN</span></button>
 <a href="https://github.com/MotelinuxOS" aria-label="GitHub"><svg><use href="#gh"/></svg></a>
@@ -28,6 +29,10 @@
 <p data-en="A lightweight Wayland desktop built on Arch Linux.">基于 Arch Linux 的轻量级 Wayland 桌面发行版</p>
 <div class="actions"><a class="primary" href="#desktop"><span data-en="Explore Mote">探索 Mote</span><svg viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a href="https://github.com/MotelinuxOS"><svg><use href="#gh"/></svg>GitHub<svg class="arrow"><use href="#arrow"/></svg></a></div>
 </div>
+<img class="sculpture" src="art/glacier.webp" alt="" fetchpriority="high">
+</section>
+
+<section class="demo">
 <div class="terminal" role="region" aria-label="Fastfetch demo">
 <div class="bar"><div class="dots"><i></i><i></i><i></i></div>mote@linux: ~<button id="switch" aria-label="Switch logo" title="切换字符画 / Switch logo"><svg viewBox="0 0 24 24"><path d="M4 8h16l-4-4M20 16H4l4 4"/></svg></button></div>
 <div class="screen">
@@ -50,6 +55,7 @@
 <div><b>❯</b> <span class="cursor"></span></div>
 </div></div>
 </section>
+
 <section class="content" id="desktop">
 <h2 data-en="The Mote desktop">桌面特性</h2>
 <div class="features">
@@ -57,14 +63,44 @@
 <article><svg viewBox="0 0 32 32"><path d="M1 16h8l5-12 6 24 4-12h7"/></svg><h3 data-en="Quiet when idle">空闲时，少做一点</h3><p data-en="Desktop components listen for changes instead of repeatedly checking for them. We track idle CPU, memory and time to first interaction.">桌面组件监听系统事件，减少定时唤醒。我们关注空闲 CPU、内存占用，以及从启动到能操作的时间。</p></article>
 <article><svg viewBox="0 0 32 32"><path d="m16 2 13 7v14l-13 7-13-7V9ZM3 9l13 7 13-7M16 16v14M10 6l13 7"/></svg><h3 data-en="Arch, as you know it">熟悉的 Arch 生态</h3><p data-en="Keep the official Arch repositories and rolling updates. Manage your software with the same pacman commands you already know.">沿用 Arch 官方软件仓库与滚动更新机制。安装软件、更新系统，继续使用熟悉的 pacman 命令。</p></article>
 </div></section>
-<section class="content" id="progress"><h2 data-en="Project progress">开发进度</h2>
-<ol><li><strong data-en="Branding & terminal artwork">品牌与终端字符画</strong><span data-en="First draft ready">初版完成</span></li><li><strong data-en="Desktop integration & file manager">桌面集成与文件管理器</strong><span data-en="In development">开发中</span></li><li><strong data-en="Installable ISO & hardware testing">安装镜像与硬件测试</strong><span data-en="Planned">计划中</span></li></ol>
+
+<section class="content" id="walls">
+<h2 data-en="Glass series · Wallpapers">琉璃系列壁纸</h2>
+<mote-gallery>
+<div class="gallery"><div>
+    <button aria-haspopup="dialog" data-art="glacier">
+      <img loading="lazy" src="art/glacier.webp" alt="">
+      <strong data-en="Glacier">冰川</strong>
+    </button>
+    <a href="art/glacier.png" download="Mote-Glacier.png"><span data-en="Download">下载</span> · 3840 × 2160 ↓</a>
+  </div>
+<div>
+    <button aria-haspopup="dialog" data-art="prism">
+      <img loading="lazy" src="art/prism.webp" alt="">
+      <strong data-en="Prism">棱镜</strong>
+    </button>
+    <a href="art/prism.png" download="Mote-Prism.png"><span data-en="Download">下载</span> · 3840 × 2160 ↓</a>
+  </div>
+<div>
+    <button aria-haspopup="dialog" data-art="flare">
+      <img loading="lazy" src="art/flare.webp" alt="">
+      <strong data-en="Flare">焰心</strong>
+    </button>
+    <a href="art/flare.png" download="Mote-Flare.png"><span data-en="Download">下载</span> · 3840 × 2160 ↓</a>
+  </div></div>
+<dialog><form method="dialog"><button aria-label="关闭 / Close">×</button></form><img alt="Mote Linux"></dialog>
+</mote-gallery>
 </section>
+<section class="content" id="progress"><h2 data-en="Project progress">开发进度</h2>
+<ol><li><strong data-en="Branding & terminal artwork">品牌与终端字符画</strong><span data-en="First draft ready">初版完成</span></li><li><strong data-en="Desktop integration & file manager">桌面集成与文件管理器</strong><span data-en="In development">开发中</span></li><li><strong data-en="Graphical installer">图形安装向导</strong><span data-en="Prototype">原型阶段</span></li><li><strong data-en="Offline installation from Live USB">Live USB 离线安装</strong><span data-en="Planned">计划中</span></li><li><strong data-en="Installable ISO & hardware testing">安装镜像与硬件测试</strong><span data-en="Planned">计划中</span></li></ol>
+</section>
+
 <section class="content" id="faq"><h2 data-en="Frequently asked questions">常见问题</h2>
 <details open><summary data-en="Can I download Mote Linux?">现在可以下载 Mote Linux 吗？</summary><p data-en="Not yet. There is no official ISO or release date. Follow our GitHub organization for news.">目前尚未发布官方 ISO，也没有确定发布日期。可在 GitHub 组织主页关注后续消息。</p></details>
 <details><summary data-en="Is the terminal showing my computer?">首页终端显示的是我的电脑吗？</summary><p data-en="No. It is a local illustration of our planned desktop. Use the arrows in its title bar to cycle through the three Mote logos.">不是。这是桌面方案的静态演示，不读取设备信息。点击终端右上角的双箭头可以切换三种 Mote 字符画。</p></details>
-<details><summary data-en="Can I use the mountain wallpaper?">可以下载首页的山景壁纸吗？</summary><p><a href="valley.png" download="Mote-Valley.png" data-en="Download the wallpaper (PNG, 1536 × 1024)">下载山谷壁纸（PNG，1536 × 1024）</a></p></details>
+<details><summary data-en="Will installation require internet access?">安装时必须联网吗？</summary><p data-en="We plan to install the desktop directly from a Live USB without downloading the base system again. This option is not yet available. Extra apps may require a connection.">我们计划让你在 U 盘里试用桌面，再直接从同一份镜像安装，不用重新下载基础系统。离线安装尚未开放，额外软件可能需要联网。</p></details>
 </section>
+
 </main>
 <footer><a class="brand" href="#home"><img src="mote.svg" alt="">Mote Linux</a><a href="https://github.com/MotelinuxOS">GitHub <svg class="arrow"><use href="#arrow"/></svg></a></footer>
 <script src="site.js"></script>

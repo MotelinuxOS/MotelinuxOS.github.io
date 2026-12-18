@@ -27,3 +27,16 @@ $('switch').onclick=()=>{
   mark.classList.toggle('small',current===1);
   $('command').textContent=['fastfetch','mote-fetch small','mote-fetch ascii'][current];
 };
+
+customElements.define('mote-gallery', class extends HTMLElement {
+  connectedCallback() {
+    const dialog = this.querySelector('dialog');
+    dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
+    this.querySelectorAll('[data-art]').forEach(button => {
+      button.onclick = () => {
+        dialog.querySelector('img').src = button.querySelector('img').src;
+        dialog.showModal();
+      };
+    });
+  }
+});

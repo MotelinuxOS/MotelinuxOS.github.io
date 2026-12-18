@@ -5,7 +5,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 a,button{color:inherit;text-decoration:none}
 button{border:0;background:none;cursor:pointer;padding:0;font:inherit}
 :focus-visible{outline:3px solid #129878;outline-offset:5px}
-.hero{background:#e3f8f3 url(valley.png) center/100% 100% no-repeat;min-height:100svh;padding-bottom:clamp(56px,9vh,140px)}
+.hero{background:#031828;color:white;position:relative;isolation:isolate;overflow:hidden}
 header,footer,.brand,nav,.tools,.tools>*,.actions,.actions a,.status,.bar,.dots,.output,li,summary{display:flex;align-items:center}
 header,footer{width:min(88%,1240px);margin:auto;justify-content:space-between;height:88px}
 .brand{font-weight:700;font-size:25px;letter-spacing:-1px;gap:9px}
@@ -60,17 +60,17 @@ details p{padding:0 0 20px}
 details a{text-decoration:underline}
 footer{padding:50px 0}
 @media(max-width:850px){
-.hero{background-size:auto 100%}
+
 nav{gap:17px}
 }
-@media(max-width:720px){
+@media(max-width:780px){
 header{height:68px;position:relative;z-index:1}
 nav{display:none;position:absolute;top:100%;width:100%;background:#f6fffd;box-shadow:0 8px 30px #09282d22;border-radius:14px;padding:15px;gap:4px}
 nav.open{display:flex;flex-direction:column}
 #menu{display:flex}
 .brand{font-size:22px}.brand img{width:34px}
 .tools{gap:16px}
-.hero{background-size:155% 100%;min-height:auto;padding-bottom:92px}
+
 .intro{margin-top:56px}
 h1{font-size:16vw;margin:19px 0 14px}
 .intro p{font-size:16px;padding:0 18px;text-wrap:balance}
@@ -88,3 +88,40 @@ article+article{margin-top:36px}
 summary,li{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.actions a{transition:none}}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 18px;margin-top:24px}
+.gallery button{display:block;width:100%;text-align:left;font-size:19px}
+.gallery img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:16px}
+.gallery button:hover img{outline:3px solid #19826c;outline-offset:4px}
+.gallery a{display:inline-block;padding:10px 0;color:#146652;font-size:14px}
+.gallery a:hover{text-decoration:underline}
+
+
+@media(max-width:900px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.gallery a{font-size:12px}}
+.hero header{position:relative;z-index:2}
+.hero .brand img{filter:none}
+.hero .intro{width:min(88%,1240px);text-align:left;margin:clamp(74px,9vw,150px) auto clamp(110px,13vw,220px)}
+.hero h1{color:white;font-size:clamp(64px,7vw,112px)}
+.hero .intro p{color:#cbebe6;font-size:clamp(16px,1.45vw,24px);max-width:46%}
+.hero .status{background:#10363a;color:#a2fce1}
+.hero .status i,.hero .actions .primary{background:var(--mint);color:var(--ink)}
+.hero .actions{justify-content:flex-start;color:var(--ink)}
+.hero nav a:hover,.hero .tools>*:hover{color:var(--mint)}
+.sculpture{position:absolute;z-index:-1;left:34%;top:52%;transform:translateY(-50%);width:84%;mask-image:linear-gradient(90deg,transparent,#000 32%),linear-gradient(transparent,#000 15% 85%,transparent);mask-composite:intersect}
+.demo{background:linear-gradient(#031828 50%,transparent 50%);padding:1px 0}
+.demo .terminal{margin:0 auto}
+.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+mote-gallery{display:block}
+dialog{border:none;padding:0;background:transparent;width:min(94vw,155vh)}
+dialog::backdrop{background:#03151bee}
+dialog img{width:100%;display:block}
+dialog button{position:absolute;right:8px;top:8px;color:white;background:#0007;border-radius:50%;width:40px;height:40px;font-size:26px}
+@media(max-width:850px){
+.hero .intro{margin:48px auto 0;text-align:center}
+.hero .intro p{max-width:none;padding:0}
+.hero .actions{justify-content:center}
+.hero h1{font-size:14vw}
+.sculpture{position:relative;display:block;width:120%;left:-10%;transform:none;mask-composite:add;mask-image:linear-gradient(transparent,#000 17% 83%,transparent)}
+.hero nav.open{color:var(--ink)}
+.gallery{grid-template-columns:1fr}
+}
