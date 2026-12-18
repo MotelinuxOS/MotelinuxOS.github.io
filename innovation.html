@@ -354,15 +354,15 @@ nav{gap:16px}
 </div>
 </article>
 <article class="innovation-card" id="i-config" data-tone="ready">
-<div class="innovation-head"><span class="innovation-index">02</span><span class="innovation-status">本机测试通过</span></div>
+<div class="innovation-head"><span class="innovation-index">02</span><span class="innovation-status">本机测试通过 · Arch VM 回归通过</span></div>
 <div class="innovation-body">
 <div class="innovation-copy">
 <h2>可验证的桌面配置接口</h2>
 <p>mote-config 是桌面配置的固定 CLI 适配器，设置中心与 AI 助手可以用同一套 schema 安全读写当前用户配置。</p>
 <ul>
-<li>schema / get / set / unset / validate / diff，支持 --json 与 --dry-run</li>
-<li>覆盖外观、启动器、壁纸、屏保开关/超时与启动画面开关；写入保留未知行、自动备份、原子替换、权限 0600</li>
-<li>无守护进程、默认不提权；屏保配置由 mote-idle 在下次登录读取，系统级启动画面开关经 pkexec 显式授权</li>
+<li>schema / get / set / unset / validate / diff，支持 --json 与 --dry-run；包括外观、启动器、bar.provider、壁纸、屏保与启动画面</li>
+<li>写入保留未知行、自动备份、原子替换、权限 0600；bar.provider 支持 ironbar 与实验性 mote-shell 切换</li>
+<li>无守护进程、默认不提权；mote-preview 隔离预览，mote-session-control 验证单 owner 与 7 项白名单恢复，系统级启动画面开关经 pkexec 显式授权</li>
 </ul>
 </div>
 <div class="innovation-art" aria-hidden="true"><svg viewBox="0 0 120 96" aria-hidden="true">
@@ -401,7 +401,7 @@ nav{gap:16px}
 </div>
 </article>
 <article class="innovation-card" id="i-boot" data-tone="verify">
-<div class="innovation-head"><span class="innovation-index">04</span><span class="innovation-status">本机校验通过 · 待 Arch 实测</span></div>
+<div class="innovation-head"><span class="innovation-index">04</span><span class="innovation-status">本机校验通过 · Arch VM 会话回归通过</span></div>
 <div class="innovation-body">
 <div class="innovation-copy">
 <h2>启动画面、空闲屏保与一致的桌面默认值</h2>
@@ -409,7 +409,7 @@ nav{gap:16px}
 <ul>
 <li>Plymouth 启动动画只用 script 插件与少量小精灵，不使用全屏位图背景；空闲屏保沿用同一套 Mote Grid 语言</li>
 <li>Labwc、Ironbar、Fuzzel、Mako、Foot 默认配置统一直角、细线与配色，不启用轮询型面板模块</li>
-<li>mote-screensaver 在空闲 300 秒后显示 Mote Grid 动画，输入即退，600 秒交给 swaylock 安全锁屏；mote-config 可调开关与超时，mote-wallpaper 复用 swaybg 切换壁纸</li>
+<li>mote-screensaver 在空闲 300 秒后显示 Mote Grid 动画，输入即退，600 秒交给 swaylock 安全锁屏；mote-config 可调开关与超时，mote-wallpaper 复用 swaybg 切换壁纸；mote-preview 在独立的 headless 会话里输出壁纸与顶栏 PNG，不改当前会话，也不常驻 bar；默认配置只保留模板，首次会话补种并保留用户配置，Arch VM 已验证升级 .pacnew 与配置恢复</li>
 </ul>
 </div>
 <div class="innovation-art" aria-hidden="true"><svg viewBox="0 0 120 96" aria-hidden="true">
@@ -443,7 +443,7 @@ nav{gap:16px}
 <p>功耗与内存优先写进约束：空闲 CPU 趋近 0，常驻进程不得轮询，组件按需运行，界面用原生 Rust 与 CPUI。</p>
 <ul>
 <li>不引入 Electron、常驻 WebView 或重型 shell；能由 D-Bus、socket 或显式启动的就不常驻</li>
-<li>桌面组件监听 Wayland、D-Bus、inotify 与系统事件，而不是定时器轮询</li>
+<li>桌面组件监听 Wayland、D-Bus、inotify 与系统事件，而不是定时器轮询；可选原生 CPUI 顶栏 mote-shell 自带 StatusNotifierWatcher、托盘增量更新，初测 PSS 约 12–13 MiB，默认仍为 Ironbar</li>
 <li>以 HP t628 级别（Celeron J1900 / 4GB / 1080p）为最低标准；上游最小栈已有非 Arch 外围基线，自研组件待正式实测</li>
 </ul>
 </div>
@@ -466,7 +466,7 @@ nav{gap:16px}
 <p>Mote 不重写内核、合成器、包管理器、登录认证或音频网络栈；先用好 Arch 官方上游，再为一致体验做薄封装。</p>
 <ul>
 <li>决策阶梯：官方上游 → 配置或主题化 → 薄封装 → 最小 fork → 实测有收益才自研</li>
-<li>Labwc、Ironbar、Fuzzel、Mako、greetd、swaylock 等保持可替换；快捷键与面板不写死应用</li>
+<li>Labwc、Ironbar、Fuzzel、Mako、greetd、swaylock 等保持可替换；mote-bar 支持 ironbar|mote-shell provider（默认 Ironbar，缺失或崩溃回退），快捷键与面板不写死应用</li>
 <li>一条启动器入口按 MOTE_LAUNCHER → 用户选择 → 自动顺序工作，取消不会重复拉起</li>
 </ul>
 </div>

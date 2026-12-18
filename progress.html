@@ -381,9 +381,9 @@ nav{gap:16px}
 <div class="roadmap-main">
 <div class="roadmap-head">
 <h2>桌面组件：配置、设置中心、启动器、顶栏、壁纸与屏保</h2>
-<span class="roadmap-status">分项验证中</span>
+<span class="roadmap-status">分项验证中 · VM 回归通过</span>
 </div>
-<p>mote-config 已覆盖外观、启动器、壁纸、屏保开关/超时与启动画面开关；mote-idle 读取屏保配置并在锁屏前停止动画；设置中心含壁纸页、系统文件选择与 PNG/JPEG 预览；mote-screensaver 屏保客户端已通过本机渲染测试；启动器、顶栏与设置原型已有界面测试；真实 Arch + Labwc 会话仍需逐项验收。</p>
+<p>mote-config 已覆盖外观、启动器、bar.provider、壁纸、屏保开关/超时与启动画面开关；mote-session-control 在 Arch VM 通过单会话 owner/第二会话拒绝、7 项配置白名单恢复与真实 foot/fuzzel/ironbar 校验；mote-preview 提供独立 headless PNG 预览；mote-idle 读取屏保配置并在锁屏前停止动画；设置中心含壁纸页、系统文件选择与 PNG/JPEG 预览；mote-screensaver 通过本机渲染测试；顶栏默认 Ironbar，可选 mote-shell provider（实验，缺失/崩溃回退）已接线并有 VM 初测；真实 Arch + Labwc 完整体验仍需逐项验收。</p>
 </div>
 <div class="roadmap-art" aria-hidden="true"><svg viewBox="0 0 260 170" aria-hidden="true">
 <rect x="8" y="8" width="244" height="154" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".35"/>

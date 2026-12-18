@@ -354,15 +354,15 @@ nav{gap:16px}
 </div>
 </article>
 <article class="innovation-card" id="i-config" data-tone="ready">
-<div class="innovation-head"><span class="innovation-index">02</span><span class="innovation-status">Local tests passing</span></div>
+<div class="innovation-head"><span class="innovation-index">02</span><span class="innovation-status">Local tests passing · Arch VM regression passing</span></div>
 <div class="innovation-body">
 <div class="innovation-copy">
 <h2>A verifiable interface for desktop settings</h2>
 <p>mote-config is a fixed CLI adapter for desktop settings; Settings and AI assistants share one schema to safely read and write per-user configuration.</p>
 <ul>
-<li>schema / get / set / unset / validate / diff, with --json and --dry-run</li>
-<li>Covers appearance, launcher, wallpaper, screensaver switches/timeouts and boot splash; writes keep unknown lines, back up first, replace atomically and stay 0600</li>
-<li>No daemon and no privilege by default; mote-idle reads screensaver settings at the next login, while system boot-splash changes go through explicit pkexec authorization</li>
+<li>schema / get / set / unset / validate / diff, with --json and --dry-run; covers appearance, launcher, bar.provider, wallpaper, screensaver and boot splash</li>
+<li>Covers appearance, launcher, bar.provider, wallpaper, screensaver switches/timeouts and boot splash; writes keep unknown lines, back up first, replace atomically and stay 0600</li>
+<li>No daemon and no privilege by default; mote-preview renders in isolation, mote-session-control passed single-owner and 7-path whitelist recovery in an Arch VM, and system boot-splash changes go through explicit pkexec authorization</li>
 </ul>
 </div>
 <div class="innovation-art" aria-hidden="true"><svg viewBox="0 0 120 96" aria-hidden="true">
@@ -401,7 +401,7 @@ nav{gap:16px}
 </div>
 </article>
 <article class="innovation-card" id="i-boot" data-tone="verify">
-<div class="innovation-head"><span class="innovation-index">04</span><span class="innovation-status">Local checks passing · Arch testing pending</span></div>
+<div class="innovation-head"><span class="innovation-index">04</span><span class="innovation-status">Local checks passing · Arch VM session regression passing</span></div>
 <div class="innovation-body">
 <div class="innovation-copy">
 <h2>Boot art, idle screensaver and coherent desktop defaults</h2>
@@ -409,7 +409,7 @@ nav{gap:16px}
 <ul>
 <li>The Plymouth boot animation uses only the script plugin and a few small sprites, with no full-screen bitmap; the idle screensaver shares the same Mote Grid language</li>
 <li>Labwc, Ironbar, Fuzzel, Mako and Foot defaults share right angles, hairlines and colours, without polling panel modules</li>
-<li>mote-screensaver shows Mote Grid motion after 300s idle, exits on input and hands off to secure swaylock at 600s; mote-config tunes the switches/timeouts and mote-wallpaper reuses swaybg</li>
+<li>mote-screensaver shows Mote Grid motion after 300s idle, exits on input and hands off to secure swaylock at 600s; mote-config tunes the switches/timeouts, mote-wallpaper reuses swaybg, and mote-preview renders wallpaper plus panel PNG in a separate headless session without touching the live session or leaving a resident bar; defaults ship as templates seeded on first session while keeping user files, with Arch VM verified .pacnew upgrades and config recovery</li>
 </ul>
 </div>
 <div class="innovation-art" aria-hidden="true"><svg viewBox="0 0 120 96" aria-hidden="true">
@@ -443,7 +443,7 @@ nav{gap:16px}
 <p>Power and memory come first: idle CPU should approach zero, resident processes must not poll, components start on demand, and UI is native Rust with CPUI.</p>
 <ul>
 <li>No Electron, persistent WebView or heavy shell; anything D-Bus, socket or explicit launch can handle stays off until needed</li>
-<li>Desktop components listen to Wayland, D-Bus, inotify and system events instead of timer polling</li>
+<li>Desktop components listen to Wayland, D-Bus, inotify and system events instead of timer polling; the optional native CPUI bar mote-shell provides StatusNotifierWatcher and incremental tray updates with initial PSS around 12–13 MiB while Ironbar stays the default</li>
 <li>HP t628 class (Celeron J1900 / 4GB / 1080p) is the minimum target; an outer non-Arch baseline exists for the minimal upstream stack, self-built components await formal measurement</li>
 </ul>
 </div>
@@ -466,7 +466,7 @@ nav{gap:16px}
 <p>Mote does not rewrite the kernel, compositor, package manager, login authentication or audio/network stacks; it uses Arch upstream first and adds thin glue for a consistent experience.</p>
 <ul>
 <li>Decision ladder: official upstream → configuration/theming → thin wrapper → minimal fork → self-build only after measured gain</li>
-<li>Labwc, Ironbar, Fuzzel, Mako, greetd and swaylock stay replaceable; shortcuts and panels do not hardcode one app</li>
+<li>Labwc, Ironbar, Fuzzel, Mako, greetd and swaylock stay replaceable; mote-bar supports ironbar|mote-shell providers (Ironbar by default, falling back on missing or crashing providers) and shortcuts/panels do not hardcode one app</li>
 <li>One launcher entry follows MOTE_LAUNCHER → saved choice → auto selection, and a cancel never opens a second launcher</li>
 </ul>
 </div>
