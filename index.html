@@ -4,7 +4,11 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mote Linux — 轻量的 Arch Linux 桌面发行版</title>
 <meta name="description" content="Mote Linux 是基于 Arch Linux 的轻量级 Wayland 桌面发行版，专注启动速度、内存占用和空闲功耗。">
-<link rel="icon" href="mote.svg"><style>
+<link rel="alternate" hreflang="zh-CN" href="index.html">
+<link rel="alternate" hreflang="en" href="en/index.html">
+<link rel="alternate" hreflang="x-default" href="index.html">
+<link rel="icon" href="mote.svg">
+<style>
 *{box-sizing:border-box}
 :root{--ink:#faf9f6;--accent:#9a90ff;--brand:#70D6BC;--line:#292c34;color:var(--ink);background:#07080a;font-family:"Helvetica Neue",Arial,"PingFang SC","Microsoft Yahei",sans-serif;scroll-behavior:smooth}
 body,h1,h2,h3,p,pre,ol{margin:0}
@@ -159,6 +163,17 @@ article+article{border:1px solid var(--line);border-top:0;margin:0}
 nav,.links{font-size:17px}
 :lang(en) .intro h1{font-size:clamp(32px,4.1vw,62px)}
 @media(max-width:780px){.intro h1{font-size:12vw}:lang(en) .intro h1{font-size:7.8vw}}
+.page-intro{width:min(86%,1100px);margin:60px auto 72px}
+.page-intro small{letter-spacing:.12em;color:var(--accent)}
+.page-intro h1{font:clamp(38px,8vw,104px)/1.15 Mote,sans-serif;letter-spacing:0;font-weight:400}
+.page-intro p{margin-top:20px;line-height:1.7;color:#dddce9;max-width:64ch}
+.progress-list li{align-items:flex-start;gap:24px}
+.progress-list li div{max-width:76ch}
+.progress-list strong{display:block}
+.progress-list small{display:block;margin-top:6px;color:#8f94a3;font-size:14px;line-height:1.65}
+.progress-list li span{margin-top:2px}
+.progress-note{margin-top:28px;color:#8f94a3;font-size:14px}
+@media(max-width:780px){.page-intro{margin:36px auto 48px}.progress-list li{flex-direction:column;gap:10px}}
 </style>
 </head>
 <body>
@@ -167,32 +182,31 @@ nav,.links{font-size:17px}
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
 </defs></svg>
 <main>
-
 <section class="hero" id="home">
 <header>
-<a class="brand" href="#home"><img src="mote.svg" alt="">Mote</a>
-<nav id="nav"><a href="#home" data-en="Overview">主页</a><a href="#desktop" data-en="Desktop">桌面工具</a><a href="design.html" data-en="Design">设计资源</a><a href="#progress" data-en="Progress">开发进度</a><a href="#faq" data-en="FAQ">常见问题</a></nav>
+<a class="brand" href="index.html"><img src="mote.svg" alt="">Mote</a>
+<nav id="nav"><a href="index.html" aria-current="page">主页</a><a href="desktop.html">桌面工具</a><a href="design.html">设计资源</a><a href="progress.html">开发进度</a><a href="faq.html">常见问题</a></nav>
 <div class="tools">
-<button id="lang"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><span data-en="中文">EN</span></button>
+<a id="lang" href="en/index.html" hreflang="en" aria-label="切换到英文"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><span>EN</span></a>
 <a href="https://github.com/MotelinuxOS" aria-label="GitHub"><svg><use href="#gh"/></svg></a>
-<button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 7h20M2 17h20"/></svg></button>
+<button id="menu" aria-label="菜单" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 7h20M2 17h20"/></svg></button>
 </div>
 </header>
 
-<div class="rail"><a href="#progress" data-en="Mote Linux · In development">Mote Linux · 开发中</a><a href="design.html#type" data-en="Mote Display SC　/　Get the font ↗">Mote Display SC　/　中文字体下载 ↗</a></div>
+<div class="rail"><a href="progress.html">Mote Linux · 开发中</a><a href="design.html#type">Mote Display SC　/　中文字体下载 ↗</a></div>
 <div class="stage">
 <div class="intro">
-<h1><span data-en="Lightweight ">轻量</span><em data-en="desktop">桌面</em><br><span data-en="Your way.">自由组合</span><br><strong>Mote Linux</strong></h1>
-<p data-en="An Arch Linux Wayland desktop with replaceable tools and native pacman updates.">基于 Arch Linux 的 Wayland 桌面。自由替换桌面工具，用 pacman 管理系统。</p>
-<div class="actions"><a class="primary" href="#desktop" data-en="Explore Mote ↓">探索 Mote ↓</a><a href="https://github.com/MotelinuxOS"><svg><use href="#gh"/></svg>GitHub ↗</a></div>
+<h1><span>轻量</span><em>桌面</em><br><span>自由组合</span><br><strong>Mote Linux</strong></h1>
+<p>基于 Arch Linux 的 Wayland 桌面。自由替换桌面工具，用 pacman 管理系统。</p>
+<div class="actions"><a class="primary" href="desktop.html">探索 Mote ↓</a><a href="https://github.com/MotelinuxOS"><svg><use href="#gh"/></svg>GitHub ↗</a></div>
 </div>
 <div class="matrix" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="--angle:45deg"></i><i style="--angle:90deg"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="--angle:0deg"></i><i style="--angle:45deg"></i><i style="--angle:90deg"></i><i style="--angle:135deg"></i><i style="--angle:180deg"></i><i></i><i></i><i></i><i></i><i></i><i style="--angle:0deg"></i><i style="--angle:45deg"></i><i style="--angle:90deg"></i><i style="--angle:135deg"></i><i style="--angle:180deg"></i><i style="--angle:0deg"></i><i style="--angle:45deg"></i><i></i><i></i><i></i><i style="--angle:0deg"></i><i style="--angle:45deg"></i><i style="--angle:90deg"></i><i style="--angle:135deg"></i><i style="--angle:180deg"></i><i style="--angle:0deg"></i><i></i><i style="--angle:90deg"></i><i style="--angle:135deg"></i><i></i><i style="--angle:0deg"></i><i style="--angle:45deg"></i><i></i><i style="--angle:135deg"></i><i style="--angle:180deg"></i><i style="--angle:0deg"></i><i style="--angle:45deg"></i><i></i><i></i><i style="--angle:180deg"></i><i style="--angle:0deg"></i><i style="--angle:45deg"></i><i></i><i></i><i style="--angle:180deg"></i><i style="--angle:0deg"></i><i style="--angle:45deg"></i><i style="--angle:90deg"></i><i></i><i></i><i></i><i style="--angle:45deg"></i><i></i><i></i><i></i><i style="--angle:0deg"></i><i style="--angle:45deg"></i><i style="--angle:90deg"></i><i style="--angle:135deg"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="--angle:45deg"></i><i style="--angle:90deg"></i><i style="--angle:135deg"></i><i style="--angle:180deg"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="--angle:90deg"></i><i style="--angle:135deg"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
 </section>
 
 <section class="demo">
-<div class="terminal" role="region" aria-label="Fastfetch demo">
-<div class="bar"><div class="dots"><i></i><i></i><i></i></div>mote@linux: ~<button id="switch" aria-label="Switch logo" title="切换字符画 / Switch logo"><svg viewBox="0 0 24 24"><path d="M4 8h16l-4-4M20 16H4l4 4"/></svg></button></div>
+<div class="terminal" role="region" aria-label="终端演示">
+<div class="bar"><div class="dots"><i></i><i></i><i></i></div>mote@linux: ~<button id="switch" aria-label="切换字符画" title="切换字符画"><svg viewBox="0 0 24 24"><path d="M4 8h16l-4-4M20 16H4l4 4"/></svg></button></div>
 <div class="screen">
 <div><b>❯</b> <span id="command">fastfetch</span></div>
 <div class="output">
@@ -214,81 +228,15 @@ nav,.links{font-size:17px}
 </div></div>
 </section>
 
-<section class="content" id="desktop">
-<h2 data-en="The Mote desktop">桌面工具</h2>
-<div class="features">
-<article><svg viewBox="0 0 32 32"><rect x="2" y="4" width="28" height="20"/><path d="M11 29h10M16 24v5M3 10h26"/></svg><h3 data-en="A lean Wayland session">轻量的 Wayland 会话</h3><p data-en="Labwc manages windows. The launcher and notifications run separately, so each tool can be replaced on its own.">用 Labwc 管理窗口，启动器和通知各自独立。想换掉其中一个工具，不必更换整个桌面。</p></article>
-<article><svg viewBox="0 0 32 32"><path d="M1 16h8l5-12 6 24 4-12h7"/></svg><h3 data-en="Quiet when idle">空闲时，少做一点</h3><p data-en="Desktop components listen for changes instead of repeatedly checking for them. We track idle CPU, memory and time to first interaction.">桌面组件监听系统事件，减少定时唤醒。我们关注空闲 CPU、内存占用，以及从启动到能操作的时间。</p></article>
-<article><svg viewBox="0 0 32 32"><path d="m16 2 13 7v14l-13 7-13-7V9ZM3 9l13 7 13-7M16 16v14M10 6l13 7"/></svg><h3 data-en="Arch, as you know it">熟悉的 Arch 生态</h3><p data-en="Keep the official Arch repositories and rolling updates. Manage your software with the same pacman commands you already know.">沿用 Arch 官方软件仓库与滚动更新机制。安装软件、更新系统，继续使用熟悉的 pacman 命令。</p></article>
-</div></section>
-
-<section class="content" id="walls">
-<h2 data-en="Glass & Paper · 4K Wallpapers">系统壁纸</h2>
-<mote-gallery>
-<div class="gallery"><div>
-    <button aria-haspopup="dialog" data-art="glacier">
-      <img loading="lazy" src="art/glacier.webp" alt="">
-      <strong data-en="Glacier">冰川</strong>
-    </button>
-    <a href="art/glacier.png" download="Mote-Glacier.png"><span data-en="Download">下载</span> · 3840 × 2160 ↓</a>
-  </div>
-<div>
-    <button aria-haspopup="dialog" data-art="prism">
-      <img loading="lazy" src="art/prism.webp" alt="">
-      <strong data-en="Prism">棱镜</strong>
-    </button>
-    <a href="art/prism.png" download="Mote-Prism.png"><span data-en="Download">下载</span> · 3840 × 2160 ↓</a>
-  </div>
-<div>
-    <button aria-haspopup="dialog" data-art="flare">
-      <img loading="lazy" src="art/flare.webp" alt="">
-      <strong data-en="Flare">焰心</strong>
-    </button>
-    <a href="art/flare.png" download="Mote-Flare.png"><span data-en="Download">下载</span> · 3840 × 2160 ↓</a>
-  </div>
-<div>
-    <button aria-haspopup="dialog" data-art="mist">
-      <img loading="lazy" src="art/mist.webp" alt="">
-      <strong data-en="Mist">青雾</strong>
-    </button>
-    <a href="art/mist.png" download="Mote-Mist.png"><span data-en="Download">下载</span> · 3840 × 2160 ↓</a>
-  </div>
-<div>
-    <button aria-haspopup="dialog" data-art="linen">
-      <img loading="lazy" src="art/linen.webp" alt="">
-      <strong data-en="Linen">暖砂</strong>
-    </button>
-    <a href="art/linen.png" download="Mote-Linen.png"><span data-en="Download">下载</span> · 3840 × 2160 ↓</a>
-  </div>
-<div>
-    <button aria-haspopup="dialog" data-art="frost">
-      <img loading="lazy" src="art/frost.webp" alt="">
-      <strong data-en="Frost">初霜</strong>
-    </button>
-    <a href="art/frost.png" download="Mote-Frost.png"><span data-en="Download">下载</span> · 3840 × 2160 ↓</a>
-  </div></div>
-<dialog><form method="dialog"><button aria-label="关闭 / Close">×</button></form><img alt="Mote Linux"></dialog>
-</mote-gallery>
-</section>
-<section class="content" id="progress"><h2 data-en="Project progress">开发进度</h2>
-<ol><li><strong data-en="Branding & terminal artwork">品牌与终端字符画</strong><span data-en="First draft ready">初版完成</span></li><li><strong data-en="Desktop integration & file manager">桌面集成与文件管理器</strong><span data-en="In development">开发中</span></li><li><strong data-en="Graphical installer">图形安装向导</strong><span data-en="Prototype">原型阶段</span></li><li><strong data-en="Offline installation from Live USB">Live USB 离线安装</strong><span data-en="Planned">计划中</span></li><li><strong data-en="Installable ISO & hardware testing">安装镜像与硬件测试</strong><span data-en="Planned">计划中</span></li></ol>
-</section>
-
-<section class="content" id="faq"><h2 data-en="Frequently asked questions">常见问题</h2>
-<details open><summary data-en="Can I download Mote Linux?">现在可以下载 Mote Linux 吗？</summary><p data-en="Not yet. There is no official ISO or release date. Follow our GitHub organization for news.">目前尚未发布官方 ISO，也没有确定发布日期。可在 GitHub 组织主页关注后续消息。</p></details>
-<details><summary data-en="Is the terminal showing my computer?">首页终端显示的是我的电脑吗？</summary><p data-en="No. It is a local illustration of our planned desktop. Use the arrows in its title bar to cycle through the three Mote logos.">不是。这是桌面方案的静态演示，不读取设备信息。点击终端右上角的双箭头可以切换三种 Mote 字符画。</p></details>
-<details><summary data-en="Will installation require internet access?">安装时必须联网吗？</summary><p data-en="We plan to install the desktop directly from a Live USB without downloading the base system again. This option is not yet available. Extra apps may require a connection.">我们计划让你在 U 盘里试用桌面，再直接从同一份镜像安装，不用重新下载基础系统。离线安装尚未开放，额外软件可能需要联网。</p></details>
-</section>
-
 </main>
 <footer>
 <div class="links">
-<a href="index.html#desktop" data-en="Desktop">桌面工具</a><a href="design.html" data-en="Design">设计资源</a>
-<a href="index.html#progress" data-en="Progress">开发进度</a><a href="design.html#walls" data-en="Wallpapers">壁纸</a>
-<a href="index.html#faq" data-en="FAQ">常见问题</a><a href="https://github.com/MotelinuxOS">GitHub ↗</a>
+<a href="desktop.html">桌面工具</a><a href="design.html">设计资源</a>
+<a href="progress.html">开发进度</a><a href="design.html#walls">壁纸</a>
+<a href="faq.html">常见问题</a><a href="https://github.com/MotelinuxOS">GitHub ↗</a>
 </div>
-<a class="wordmark" href="#home">Mote Linux</a>
-<div class="rights"><span data-en="New Mote work: internal use permitted. Sales, commercial preinstallation and paid redistribution require permission. Legacy and third-party licenses remain unchanged.">Mote 新自研内容允许内部自用，商业销售、对外商业预装与付费分发须另行授权。历史版本和第三方许可不变。</span><a href="MOTE-LICENSE.txt" data-en="Terms ↗">许可条款 ↗</a></div>
+<a class="wordmark" href="index.html">Mote Linux</a>
+<div class="rights"><span>Mote 新自研内容允许内部自用，商业销售、对外商业预装与付费分发须另行授权。历史版本和第三方许可不变。</span><a href="MOTE-LICENSE.txt">许可条款 ↗</a></div>
 </footer>
 <script>
 const variants=["   ▄████████▄\n  ██▀▀████▀▀██\n▄███   ▀▀   ███▄\n▀███  ▄  ▄  ███▀\n  ██▄▄████▄▄██\n   ▀████████▀", "       .################.\n      ####################\n    .######################.\n   .###     ^######^     ###.\n  #####       ^##^       #####\n.######                  ######.\n^######    #.      .#    ######^\n  #####    ###.  .###    #####\n   ^###    ##########    ###^\n    ^######################^\n      ####################\n       ^################^"];
@@ -301,16 +249,14 @@ function toggleMenu(show) {
 menu.onclick=()=>toggleMenu(menu.getAttribute('aria-expanded')!=='true');
 document.addEventListener('click',e=>{if(!menu.contains(e.target))toggleMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)});
-const title=document.title;
-$('lang').onclick=()=>{
-  const en=document.documentElement.lang!=='en';
-  document.documentElement.lang=en?'en':'zh-CN';
-  document.title=en?document.body.dataset.title || 'Mote Linux — A lightweight Arch-based desktop':title;
-  document.querySelectorAll('[data-en]').forEach(node=>{
-    node.dataset.zh ??= node.textContent;
-    node.textContent=en?node.dataset.en:node.dataset.zh;
+const lang=$('lang');
+if (lang) {
+  lang.addEventListener('click',()=>{
+    const url=new URL(lang.href,location.href);
+    url.hash=location.hash;
+    lang.href=url.href;
   });
-};
+}
 const mark=$('mark');
 if (mark) {
   variants.unshift(mark.textContent);

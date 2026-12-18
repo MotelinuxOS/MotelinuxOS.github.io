@@ -152,3 +152,14 @@ article+article{border:1px solid var(--line);border-top:0;margin:0}
 nav,.links{font-size:17px}
 :lang(en) .intro h1{font-size:clamp(32px,4.1vw,62px)}
 @media(max-width:780px){.intro h1{font-size:12vw}:lang(en) .intro h1{font-size:7.8vw}}
+.page-intro{width:min(86%,1100px);margin:60px auto 72px}
+.page-intro small{letter-spacing:.12em;color:var(--accent)}
+.page-intro h1{font:clamp(38px,8vw,104px)/1.15 Mote,sans-serif;letter-spacing:0;font-weight:400}
+.page-intro p{margin-top:20px;line-height:1.7;color:#dddce9;max-width:64ch}
+.progress-list li{align-items:flex-start;gap:24px}
+.progress-list li div{max-width:76ch}
+.progress-list strong{display:block}
+.progress-list small{display:block;margin-top:6px;color:#8f94a3;font-size:14px;line-height:1.65}
+.progress-list li span{margin-top:2px}
+.progress-note{margin-top:28px;color:#8f94a3;font-size:14px}
+@media(max-width:780px){.page-intro{margin:36px auto 48px}.progress-list li{flex-direction:column;gap:10px}}

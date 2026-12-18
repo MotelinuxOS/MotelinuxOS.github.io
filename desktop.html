@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mote Desktop — 桌面工具</title>
+<meta name="description" content="了解 Mote 桌面的窗口管理、启动器、通知、设置与可替换组件。">
+<link rel="alternate" hreflang="zh-CN" href="desktop.html">
+<link rel="alternate" hreflang="en" href="en/desktop.html">
+<link rel="alternate" hreflang="x-default" href="desktop.html">
+<link rel="icon" href="mote.svg">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#faf9f6;--accent:#9a90ff;--brand:#70D6BC;--line:#292c34;color:var(--ink);background:#07080a;font-family:"Helvetica Neue",Arial,"PingFang SC","Microsoft Yahei",sans-serif;scroll-behavior:smooth}
+body,h1,h2,h3,p,pre,ol{margin:0}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;}
+a,button{color:inherit;text-decoration:none}
+button{border:0;background:none;cursor:pointer;padding:0;font:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+.hero{background:#07080a;color:white;position:relative;isolation:isolate;overflow:hidden}
+header,.brand,nav,.tools,.tools>*,.actions,.actions a,.status,.bar,.dots,.output,li,summary{display:flex;align-items:center}
+header{width:min(88%,1240px);margin:auto;justify-content:space-between;height:88px}
+.brand{font-weight:700;font-size:25px;letter-spacing:-1px;gap:9px}
+.brand img{width:40px;}
+nav{gap:36px;font-size:15px;font-weight:500}
+nav a,.tools>*{padding:10px 0}
+nav a:hover,.tools>*:hover,summary:hover,footer a:hover{color:var(--accent)}
+.tools{gap:22px;font-size:14px;font-weight:600}
+.tools>*{gap:7px}
+.tools a svg{width:23px;height:23px}
+#menu{display:none}
+.actions{margin-top:30px;justify-content:center;gap:14px}
+.actions a{gap:10px;height:50px;padding:0 23px;background:#08090c;border:1px solid var(--line);font-weight:550;font-size:16px;transition:transform .2s}
+.actions .primary{background:var(--accent);color:#060812;border-color:var(--accent)}
+.actions a:hover{transform:translateY(-3px)}
+.arrow{width:15px;height:15px}
+.terminal{width:min(650px,91%);margin:clamp(44px,7vh,100px) auto 0;border:1px solid var(--line);background:#0c0e13;color:#f6f5ef;font:15px/1.45 Menlo,Consolas,monospace;overflow:hidden}
+.bar{height:43px;justify-content:center;position:relative;font:13px Menlo,monospace;color:#bdbdcd;background:#ffffff09;border-bottom:1px solid #ffffff12}
+.dots,#switch{position:absolute;left:18px;gap:8px}
+.dots i{width:11px;height:11px;background:var(--accent)}
+.dots i+i{background:#594ac1}.dots i:last-child{background:#342a78}
+#switch{left:auto;right:10px;padding:8px;display:flex}
+#switch:hover{color:var(--accent)}
+.screen{padding:19px 30px}
+.output{justify-content:space-evenly;margin:12px 0;min-height:194px}
+b,pre{color:var(--accent)}
+#mark{color:var(--brand)}
+pre{font:14px/1.08 Menlo,"DejaVu Sans Mono",monospace;white-space:pre;width:32ch;text-align:center}
+pre:not(.small){text-align:left}
+.info{white-space:nowrap}
+.colors{margin-top:12px;height:17px;width:152px;background:linear-gradient(90deg,#3b5359 12.5%,#e99390 0 25%,#9a90ff 0 37.5%,#f2da8c 0 50%,#83b6dd 0 62.5%,#bcaaed 0 75%,#ffb778 0 87.5%,#e2eeea 0)}
+.cursor{display:inline-block;background:var(--accent);width:9px;height:16px;vertical-align:middle}
+.content{width:min(86%,1100px);margin:auto;padding:84px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(30px,3vw,44px);letter-spacing:-.05em;margin-bottom:34px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:5%}
+article svg{height:34px;width:34px;color:var(--accent)}
+h3{margin:18px 0 10px;font-size:21px}
+.content p{line-height:1.9;color:#aeb3bd;max-width:680px}
+ol{padding:0}
+li,summary{padding:21px 0;justify-content:space-between;gap:18px}
+li+li,details+details{border-top:1px solid var(--line)}
+li span{color:var(--accent);white-space:nowrap;font-size:14px}
+summary{cursor:pointer;font-weight:600;font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font-size:24px;font-weight:400}
+details[open] summary:after{content:'−'}
+details p{padding:0 0 20px}
+details a{text-decoration:underline}
+
+@media(max-width:850px){
+
+nav{gap:17px}
+}
+@media(max-width:780px){
+header{height:68px;position:relative;z-index:1}
+nav{display:none;position:absolute;top:100%;width:100%;background:#111319;padding:15px;gap:4px}
+nav.open{display:flex;flex-direction:column}
+#menu{display:flex}
+.brand{font-size:22px}.brand img{width:34px}
+.tools{gap:16px}
+
+
+
+
+.actions a{padding:0 16px;height:46px;font-size:14px}
+.terminal{font-size:2.55vw;margin-top:68px;}
+.screen{padding:3vw 4vw}
+.bar{height:35px;font-size:11px}.dots i{width:8px;height:8px}.dots{gap:5px;left:13px}
+pre{font-size:2.23vw}
+.output{justify-content:space-between;min-height:33vw}
+.colors{height:3vw;width:27vw;margin-top:6px}
+.cursor{width:1.5vw;height:2.8vw}
+.features{display:block}
+article+article{margin-top:36px}
+.content{padding:54px 0}
+summary,li{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.actions a{transition:none}}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 18px;margin-top:24px}
+.gallery button{display:block;width:100%;text-align:left;font-size:19px}
+.gallery img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:16px}
+.gallery button:hover img{outline:3px solid var(--accent);outline-offset:4px}
+.gallery a{display:inline-block;padding:10px 0;color:var(--accent);font-size:14px}
+.gallery a:hover{text-decoration:underline}
+
+
+@media(max-width:900px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.gallery a{font-size:12px}}
+@font-face{font-family:Mote;src:url(fonts/MoteDisplaySC-Regular.ttf) format("truetype");font-display:swap}
+:root{--page:min(92%,1380px);--pad:clamp(18px,3vw,52px)}
+header,footer,.content,.rail,.stage,.demo{width:var(--page);margin:auto}
+header{height:78px;position:relative;z-index:2}
+.brand,.wordmark{font:32px/1 Mote,sans-serif}
+.brand img{width:36px}
+nav{color:#c4c7d0}
+.rail,.stage,.content,.demo,footer{border:1px solid var(--line);border-bottom:0}
+.rail,.rights{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px var(--pad);color:#acb0bb;font-size:14px}
+.rail a+a,.rights a{color:var(--accent)}
+.stage{display:grid;grid-template-columns:51% 49%;position:relative}
+.stage:before,.stage:after{content:'';position:absolute;width:13px;height:13px;background:#07080a;border:1px solid #454854;z-index:1}
+.stage:before{left:-8px;top:-8px}.stage:after{right:-8px;bottom:-8px}
+.intro{align-self:center;margin:0;padding:clamp(65px,8vw,130px) var(--pad);text-align:left}
+.intro h1{font-size:clamp(36px,4.7vw,74px);line-height:1.14;letter-spacing:-.04em;text-wrap:balance}
+.intro em{font-style:normal;color:var(--accent)}
+.intro strong{color:#979ca9;letter-spacing:-.05em}
+.intro p{max-width:26em;margin:28px 0;color:#b6bac4;line-height:1.75;font-size:clamp(15px,1.32vw,19px)}
+.actions{justify-content:flex-start;flex-wrap:wrap}
+.matrix{display:grid;grid-template-columns:repeat(11,1fr);border-left:1px solid var(--line);background:#050608}
+.matrix i{border-right:1px dashed #21242d;border-bottom:1px dashed #21242d;display:grid;padding:9%}
+.matrix i[style]:before{content:'';background:linear-gradient(var(--angle),#091e1d,#217e70 46%,var(--brand))}
+.demo{padding:clamp(26px,4vw,70px) 0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#17191e calc(10% - 1px) 10%)}
+.demo .terminal{margin:0 auto}
+.content{padding:clamp(42px,6vw,88px) var(--pad)}
+.features{gap:0}
+article{padding:22px;border:1px solid var(--line)}
+article+article{border-left:0}
+.gallery{gap:1px;background:var(--line);border:1px solid var(--line)}
+.gallery>div{background:#07080a;padding:16px}
+dialog{border:1px solid var(--line);padding:0;background:#08090a;width:min(94vw,155vh)}
+dialog::backdrop{background:#000d}
+dialog img{width:100%;display:block}
+dialog button{position:absolute;right:8px;top:8px;color:white;background:#0009;width:40px;height:40px;font-size:26px}
+footer{display:grid;grid-template-columns:1fr 1fr}
+.links{display:grid;grid-template-columns:repeat(2,1fr)}
+.links a{padding:24px var(--pad);border-right:1px solid var(--line);border-bottom:1px solid var(--line);color:#b6bac4}
+.wordmark{display:grid;place-items:center;font-size:clamp(30px,5vw,76px);background:radial-gradient(#443975 1px,transparent 1px) 0 0/8px 8px;border-bottom:1px solid var(--line);min-height:160px}
+.rights{grid-column:1/-1;line-height:1.65}.rights a{white-space:nowrap}
+@media(max-width:900px){nav{gap:12px}.actions a{padding:0 12px}}
+@media(max-width:780px){
+header{height:66px}.stage,footer{grid-template-columns:1fr}
+.intro{padding:44px var(--pad) 36px}.intro h1{font-size:clamp(35px,8vw,55px)}
+.matrix{aspect-ratio:1.65;border-left:0;border-top:1px solid var(--line)}
+.rail,.rights{font-size:12px;flex-wrap:wrap}
+.gallery{grid-template-columns:1fr}
+article+article{border:1px solid var(--line);border-top:0;margin:0}
+.links a{padding:18px}
+.brand{font-size:25px}
+}
+
+.intro h1,.content h2,nav,.links,.design-intro h1{font-family:Mote,"PingFang SC","Microsoft YaHei",sans-serif;font-weight:400;font-synthesis:none}
+.intro h1{font-size:clamp(38px,6.2vw,94px);line-height:1.15;letter-spacing:0}
+.intro strong{font-weight:400;font-size:.84em;letter-spacing:0}
+.content h2{letter-spacing:0}
+nav,.links{font-size:17px}
+:lang(en) .intro h1{font-size:clamp(32px,4.1vw,62px)}
+@media(max-width:780px){.intro h1{font-size:12vw}:lang(en) .intro h1{font-size:7.8vw}}
+.page-intro{width:min(86%,1100px);margin:60px auto 72px}
+.page-intro small{letter-spacing:.12em;color:var(--accent)}
+.page-intro h1{font:clamp(38px,8vw,104px)/1.15 Mote,sans-serif;letter-spacing:0;font-weight:400}
+.page-intro p{margin-top:20px;line-height:1.7;color:#dddce9;max-width:64ch}
+.progress-list li{align-items:flex-start;gap:24px}
+.progress-list li div{max-width:76ch}
+.progress-list strong{display:block}
+.progress-list small{display:block;margin-top:6px;color:#8f94a3;font-size:14px;line-height:1.65}
+.progress-list li span{margin-top:2px}
+.progress-note{margin-top:28px;color:#8f94a3;font-size:14px}
+@media(max-width:780px){.page-intro{margin:36px auto 48px}.progress-list li{flex-direction:column;gap:10px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="gh" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1 1.9 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0C17.3 4.9 18.3 5.2 18.3 5.2c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+</defs></svg>
+<main>
+<section class="hero" id="home">
+<header>
+<a class="brand" href="index.html"><img src="mote.svg" alt="">Mote</a>
+<nav id="nav"><a href="index.html">主页</a><a href="desktop.html" aria-current="page">桌面工具</a><a href="design.html">设计资源</a><a href="progress.html">开发进度</a><a href="faq.html">常见问题</a></nav>
+<div class="tools">
+<a id="lang" href="en/desktop.html" hreflang="en" aria-label="切换到英文"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><span>EN</span></a>
+<a href="https://github.com/MotelinuxOS" aria-label="GitHub"><svg><use href="#gh"/></svg></a>
+<button id="menu" aria-label="菜单" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 7h20M2 17h20"/></svg></button>
+</div>
+</header>
+
+<div class="page-intro">
+<small>DESKTOP</small>
+<h1>桌面工具</h1>
+<p>窗口由 Labwc 管理，启动器、通知与设置按需运行，桌面的每个部件都可以独立替换。</p>
+</div>
+</section>
+
+<section class="content" id="desktop">
+<div class="features">
+<article><svg viewBox="0 0 32 32"><rect x="2" y="4" width="28" height="20"/><path d="M11 29h10M16 24v5M3 10h26"/></svg><h3>轻量的 Wayland 会话</h3><p>用 Labwc 管理窗口，启动器和通知各自独立。想换掉其中一个工具，不必更换整个桌面。</p></article>
+<article><svg viewBox="0 0 32 32"><path d="M1 16h8l5-12 6 24 4-12h7"/></svg><h3>空闲时，少做一点</h3><p>桌面组件监听系统事件，减少定时唤醒。我们关注空闲 CPU、内存占用，以及从启动到能操作的时间。</p></article>
+<article><svg viewBox="0 0 32 32"><path d="m16 2 13 7v14l-13 7-13-7V9ZM3 9l13 7 13-7M16 16v14M10 6l13 7"/></svg><h3>熟悉的 Arch 生态</h3><p>沿用 Arch 官方软件仓库与滚动更新机制。安装软件、更新系统，继续使用熟悉的 pacman 命令。</p></article>
+</div></section>
+
+</main>
+<footer>
+<div class="links">
+<a href="desktop.html">桌面工具</a><a href="design.html">设计资源</a>
+<a href="progress.html">开发进度</a><a href="design.html#walls">壁纸</a>
+<a href="faq.html">常见问题</a><a href="https://github.com/MotelinuxOS">GitHub ↗</a>
+</div>
+<a class="wordmark" href="index.html">Mote Linux</a>
+<div class="rights"><span>Mote 新自研内容允许内部自用，商业销售、对外商业预装与付费分发须另行授权。历史版本和第三方许可不变。</span><a href="MOTE-LICENSE.txt">许可条款 ↗</a></div>
+</footer>
+<script>
+const variants=["   ▄████████▄\n  ██▀▀████▀▀██\n▄███   ▀▀   ███▄\n▀███  ▄  ▄  ███▀\n  ██▄▄████▄▄██\n   ▀████████▀", "       .################.\n      ####################\n    .######################.\n   .###     ^######^     ###.\n  #####       ^##^       #####\n.######                  ######.\n^######    #.      .#    ######^\n  #####    ###.  .###    #####\n   ^###    ##########    ###^\n    ^######################^\n      ####################\n       ^################^"];
+const $ = id => document.getElementById(id);
+const menu = $('menu');
+function toggleMenu(show) {
+  menu.setAttribute('aria-expanded',String(show));
+  $('nav').classList.toggle('open',show);
+}
+menu.onclick=()=>toggleMenu(menu.getAttribute('aria-expanded')!=='true');
+document.addEventListener('click',e=>{if(!menu.contains(e.target))toggleMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)});
+const lang=$('lang');
+if (lang) {
+  lang.addEventListener('click',()=>{
+    const url=new URL(lang.href,location.href);
+    url.hash=location.hash;
+    lang.href=url.href;
+  });
+}
+const mark=$('mark');
+if (mark) {
+  variants.unshift(mark.textContent);
+  let current=0;
+  $('switch').onclick=()=>{
+    current=(current+1)%variants.length;
+    mark.textContent=variants[current];
+    mark.classList.toggle('small',current===1);
+    $('command').textContent=['fastfetch','mote-fetch small','mote-fetch ascii'][current];
+  };
+}
+
+customElements.define('mote-gallery', class extends HTMLElement {
+  connectedCallback() {
+    const dialog = this.querySelector('dialog');
+    dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
+    this.querySelectorAll('[data-art]').forEach(button => {
+      button.onclick = () => {
+        dialog.querySelector('img').src = button.querySelector('img').src;
+        dialog.showModal();
+      };
+    });
+  }
+});
+</script>
+</body></html>

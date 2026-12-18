@@ -1,10 +1,13 @@
 # Mote Linux website
 
-Static GitHub Pages site. Run `npm run build` with Node.js 20+ and commit the generated index.html alongside sources. No dependency installation or runtime server required.
+Static GitHub Pages site. Run `npm run build` with Node.js 20+ and commit the generated `index.html`, `desktop.html`, `design.html`, `progress.html`, `faq.html` and their `en/` counterparts alongside sources. No dependency installation or runtime server required.
 
-- Page structure: build.mjs, HTML sections in src/sections. Use data-en on leaf elements for translations.
-- Interaction: site.js, including the native mote-gallery Web Component.
-- Wallpaper metadata: src/catalog.mjs. Supply art/<id>.webp for previews and art/<id>.png for 4K downloads.
+- Page structure: build.mjs, HTML sections in src/sections. The site is multipage: Overview (`index.html` + terminal illustration), Desktop (`desktop.html`), Design (`design.html` + wallpapers), Progress (`progress.html`) and FAQ (`faq.html`); each is rendered at build time for every locale.
+- Progress copy lives in `src/locales/*.json` (`progress.*`). Sync status wording with the repository before publishing; VM/hardware acceptance items must not be described as released.
+- Copy/i18n: all text lives in `src/locales/zh.json` and `src/locales/en.json` with the same flat key set (missing/extra keys fail the build). Templates use `{{t:key}}` placeholders (HTML-escaped) and `{{base}}` for relative paths. Dynamic sections (`design.mjs`, `walls.mjs`) receive a `t(key, vars)` translator and escape every value. Chinese pages are written to the site root, English pages to `en/`; the language switch is a plain link between them (site.js preserves the current hash). There is no runtime DOM translation.
+- Build checks: checksum verification for `downloads/<version>/`, locale key parity, `data-en` regression guard, and local `href`/`src`/CSS `url()` target validation for every generated page.
+- Interaction: site.js, including the native mote-gallery Web Component and mobile menu.
+- Wallpaper metadata: src/catalog.mjs (ids plus localized display names). Supply art/<id>.webp for previews and art/<id>.png for 4K downloads.
 - To regenerate the glass series from mote.svg, run `node src/art.mjs`, then use rsvg-convert for PNG and pipe its 1600px-wide output to cwebp for previews.
 
 Design page: src/sections/design.mjs, src/design.css. Copy the versioned files, LICENSE and SHA256SUMS into downloads/<version>/ before building. Set version in src/sections/design.mjs. The SC font preview is separately licensed and stored under fonts/ Cursor thumbnails and hotspots live in design-assets/pointers and pointers.json, and individual SVG files in design-assets/icons.

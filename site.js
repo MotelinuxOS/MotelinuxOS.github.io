@@ -8,16 +8,14 @@ function toggleMenu(show) {
 menu.onclick=()=>toggleMenu(menu.getAttribute('aria-expanded')!=='true');
 document.addEventListener('click',e=>{if(!menu.contains(e.target))toggleMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)});
-const title=document.title;
-$('lang').onclick=()=>{
-  const en=document.documentElement.lang!=='en';
-  document.documentElement.lang=en?'en':'zh-CN';
-  document.title=en?document.body.dataset.title || 'Mote Linux — A lightweight Arch-based desktop':title;
-  document.querySelectorAll('[data-en]').forEach(node=>{
-    node.dataset.zh ??= node.textContent;
-    node.textContent=en?node.dataset.en:node.dataset.zh;
+const lang=$('lang');
+if (lang) {
+  lang.addEventListener('click',()=>{
+    const url=new URL(lang.href,location.href);
+    url.hash=location.hash;
+    lang.href=url.href;
   });
-};
+}
 const mark=$('mark');
 if (mark) {
   variants.unshift(mark.textContent);
