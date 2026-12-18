@@ -1,0 +1,90 @@
+{
+  "alias": [
+    4,
+    3
+  ],
+  "cell": [
+    16,
+    16
+  ],
+  "context-menu": [
+    4,
+    3
+  ],
+  "copy": [
+    4,
+    3
+  ],
+  "crosshair": [
+    16,
+    16
+  ],
+  "default": [
+    4,
+    3
+  ],
+  "ew-resize": [
+    16,
+    16
+  ],
+  "grab": [
+    16,
+    16
+  ],
+  "grabbing": [
+    16,
+    16
+  ],
+  "help": [
+    4,
+    3
+  ],
+  "move": [
+    16,
+    16
+  ],
+  "nesw-resize": [
+    16,
+    16
+  ],
+  "not-allowed": [
+    16,
+    16
+  ],
+  "ns-resize": [
+    16,
+    16
+  ],
+  "nwse-resize": [
+    16,
+    16
+  ],
+  "pointer": [
+    14,
+    3
+  ],
+  "progress": [
+    4,
+    3
+  ],
+  "text": [
+    16,
+    16
+  ],
+  "vertical-text": [
+    16,
+    16
+  ],
+  "wait": [
+    16,
+    16
+  ],
+  "zoom-in": [
+    13,
+    13
+  ],
+  "zoom-out": [
+    13,
+    13
+  ]
+}

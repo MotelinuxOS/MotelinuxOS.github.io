@@ -132,7 +132,7 @@ dialog button{position:absolute;right:8px;top:8px;color:white;background:#0007;b
 .hero nav.open{color:var(--ink)}
 .gallery{grid-template-columns:1fr}
 }
-@font-face{font-family:Mote;src:url(downloads/0.1.0/MoteDisplay-Regular.ttf) format("truetype");font-display:swap}
+@font-face{font-family:Mote;src:url(downloads/0.2.0/MoteDisplay-Regular.ttf) format("truetype");font-display:swap}
 .design-intro{width:min(86%,1100px);margin:60px auto 88px}
 .design-intro small{letter-spacing:.12em;color:var(--mint)}
 .design-intro h1,.type input{font:clamp(38px,8vw,104px)/1.15 Mote,sans-serif;letter-spacing:0}
@@ -156,6 +156,17 @@ dialog button{position:absolute;right:8px;top:8px;color:white;background:#0007;b
 .type input{font-size:11vw}
 .design-intro{margin:36px auto 52px}
 }
+.library{grid-column:1/-1;margin-top:-40px;border-block:1px solid var(--line)}
+.library summary{font-size:16px;color:#166151}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:6px;padding-bottom:20px}
+.tiles a,.tiles figure{margin:0;display:grid;place-items:center;align-content:center;gap:12px;height:104px;font:13px system-ui;background:#eaf3f1;border-radius:8px}
+.tiles a:hover,.tiles figure:hover{background:#c5eade}
+.tiles img{width:32px;height:32px;object-fit:contain}
+.tiles figcaption{pointer-events:none}
+@media(max-width:780px){.library{margin-top:0}}
+.pointers figure{margin:0;display:grid;place-items:center;align-self:stretch;flex:1}
+.pointers figure img{width:min(72%,60px);pointer-events:none}
+.pointers figcaption{display:none}
 </style>
 </head>
 <body data-title="Mote Design — Downloads">
@@ -177,28 +188,32 @@ dialog button{position:absolute;right:8px;top:8px;color:white;background:#0007;b
 </header>
 
 <div class="design-intro">
-<small>CRYSTAL COLLECTION　/　V0.1.0</small>
+<small>CRYSTAL COLLECTION　/　V0.2.0</small>
 <h1>Mote Design</h1>
 <p data-en="Cursors, type, icons and 4K wallpapers. Download what you need, on any desktop.">光标、字体、图标与 4K 壁纸。无需安装 Mote Linux，也能直接使用。</p>
-<div class="get"><a download href="downloads/0.1.0/Mote-Design.zip"><span data-en="Download all · ZIP 7.1 MB">下载全套 · ZIP 7.1 MB</span> ↓</a>
-<a href="downloads/0.1.0/LICENSE" download>MIT</a><a href="downloads/0.1.0/SHA256SUMS" download>SHA256</a></div>
+<div class="get"><a download href="downloads/0.2.0/Mote-Design.zip"><span data-en="Download all · ZIP 7.7 MiB">下载全套 · ZIP 7.7 MiB</span> ↓</a>
+<a href="downloads/0.2.0/LICENSE" download>MIT</a><a href="downloads/0.2.0/SHA256SUMS" download>SHA256</a></div>
 </div></section>
 <section class="content kit">
-<div class="sample pointers" aria-hidden="true"><img src="design-assets/arrow.svg" alt=""><img src="design-assets/hand.svg" alt=""><img src="design-assets/text.svg" alt=""><img src="design-assets/busy.svg" alt=""><img src="design-assets/wait.svg" alt=""></div>
+<div class="sample pointers" aria-hidden="true"><figure style="cursor:url(design-assets/pointers/default.png) 4 3,auto"><img src="design-assets/pointers/default.png" alt=""><figcaption>default</figcaption></figure><figure style="cursor:url(design-assets/pointers/pointer.png) 14 3,auto"><img src="design-assets/pointers/pointer.png" alt=""><figcaption>pointer</figcaption></figure><figure style="cursor:url(design-assets/pointers/text.png) 16 16,auto"><img src="design-assets/pointers/text.png" alt=""><figcaption>text</figcaption></figure><figure style="cursor:url(design-assets/pointers/progress.png) 4 3,auto"><img src="design-assets/pointers/progress.png" alt=""><figcaption>progress</figcaption></figure><figure style="cursor:url(design-assets/pointers/wait.png) 16 16,auto"><img src="design-assets/pointers/wait.png" alt=""><figcaption>wait</figcaption></figure></div>
 <div><h2>Mote Crystal</h2>
-<p data-en="Move over the sample to try the arrow. On Linux, extract the theme into ~/.local/share/icons/ and select Mote Crystal. The experimental Mousecape file includes Arrow and Wait only.">将鼠标移到样例区试用箭头。Linux 解压到 ~/.local/share/icons/ 后选择 Mote Crystal。macOS 用 Mousecape 导入，实验版仅含箭头和等待。</p>
-<div class="get"><a download href="downloads/0.1.0/Mote-Crystal-Linux.tar.gz"><span data-en="Linux · tar.gz">Linux · tar.gz</span> ↓</a><a download href="downloads/0.1.0/Mote-Crystal.cape"><span data-en="macOS · cape">macOS · cape</span> ↓</a></div></div>
+<p data-en="Hover over each sample to test a cursor. On Linux, extract the theme into ~/.local/share/icons/ and select Mote Crystal. Mousecape preview: arrow, wait, move, text and link. Support varies by OS.">悬停试用光标。Linux 解压到 ~/.local/share/icons/ 后选择 Mote Crystal。macOS 用 Mousecape 导入，实验版包含箭头、等待、移动、文本、链接，实际效果取决于系统版本。</p>
+<div class="get"><a download href="downloads/0.2.0/Mote-Crystal-Linux.tar.gz"><span data-en="Linux · tar.gz">Linux · tar.gz</span> ↓</a><a download href="downloads/0.2.0/Mote-Crystal.cape"><span data-en="macOS · cape">macOS · cape</span> ↓</a></div></div>
+<details class="library"><summary data-en="Try all 22 Linux cursors">试用全部 22 种 Linux 光标</summary>
+<div class="tiles"><figure style="cursor:url(design-assets/pointers/alias.png) 4 3,auto"><img src="design-assets/pointers/alias.png" alt=""><figcaption>alias</figcaption></figure><figure style="cursor:url(design-assets/pointers/cell.png) 16 16,auto"><img src="design-assets/pointers/cell.png" alt=""><figcaption>cell</figcaption></figure><figure style="cursor:url(design-assets/pointers/context-menu.png) 4 3,auto"><img src="design-assets/pointers/context-menu.png" alt=""><figcaption>context-menu</figcaption></figure><figure style="cursor:url(design-assets/pointers/copy.png) 4 3,auto"><img src="design-assets/pointers/copy.png" alt=""><figcaption>copy</figcaption></figure><figure style="cursor:url(design-assets/pointers/crosshair.png) 16 16,auto"><img src="design-assets/pointers/crosshair.png" alt=""><figcaption>crosshair</figcaption></figure><figure style="cursor:url(design-assets/pointers/default.png) 4 3,auto"><img src="design-assets/pointers/default.png" alt=""><figcaption>default</figcaption></figure><figure style="cursor:url(design-assets/pointers/ew-resize.png) 16 16,auto"><img src="design-assets/pointers/ew-resize.png" alt=""><figcaption>ew-resize</figcaption></figure><figure style="cursor:url(design-assets/pointers/grab.png) 16 16,auto"><img src="design-assets/pointers/grab.png" alt=""><figcaption>grab</figcaption></figure><figure style="cursor:url(design-assets/pointers/grabbing.png) 16 16,auto"><img src="design-assets/pointers/grabbing.png" alt=""><figcaption>grabbing</figcaption></figure><figure style="cursor:url(design-assets/pointers/help.png) 4 3,auto"><img src="design-assets/pointers/help.png" alt=""><figcaption>help</figcaption></figure><figure style="cursor:url(design-assets/pointers/move.png) 16 16,auto"><img src="design-assets/pointers/move.png" alt=""><figcaption>move</figcaption></figure><figure style="cursor:url(design-assets/pointers/nesw-resize.png) 16 16,auto"><img src="design-assets/pointers/nesw-resize.png" alt=""><figcaption>nesw-resize</figcaption></figure><figure style="cursor:url(design-assets/pointers/not-allowed.png) 16 16,auto"><img src="design-assets/pointers/not-allowed.png" alt=""><figcaption>not-allowed</figcaption></figure><figure style="cursor:url(design-assets/pointers/ns-resize.png) 16 16,auto"><img src="design-assets/pointers/ns-resize.png" alt=""><figcaption>ns-resize</figcaption></figure><figure style="cursor:url(design-assets/pointers/nwse-resize.png) 16 16,auto"><img src="design-assets/pointers/nwse-resize.png" alt=""><figcaption>nwse-resize</figcaption></figure><figure style="cursor:url(design-assets/pointers/pointer.png) 14 3,auto"><img src="design-assets/pointers/pointer.png" alt=""><figcaption>pointer</figcaption></figure><figure style="cursor:url(design-assets/pointers/progress.png) 4 3,auto"><img src="design-assets/pointers/progress.png" alt=""><figcaption>progress</figcaption></figure><figure style="cursor:url(design-assets/pointers/text.png) 16 16,auto"><img src="design-assets/pointers/text.png" alt=""><figcaption>text</figcaption></figure><figure style="cursor:url(design-assets/pointers/vertical-text.png) 16 16,auto"><img src="design-assets/pointers/vertical-text.png" alt=""><figcaption>vertical-text</figcaption></figure><figure style="cursor:url(design-assets/pointers/wait.png) 16 16,auto"><img src="design-assets/pointers/wait.png" alt=""><figcaption>wait</figcaption></figure><figure style="cursor:url(design-assets/pointers/zoom-in.png) 13 13,auto"><img src="design-assets/pointers/zoom-in.png" alt=""><figcaption>zoom-in</figcaption></figure><figure style="cursor:url(design-assets/pointers/zoom-out.png) 13 13,auto"><img src="design-assets/pointers/zoom-out.png" alt=""><figcaption>zoom-out</figcaption></figure></div></details>
 <div class="sample type"><input aria-label="试写 / Type here" spellcheck="false" maxlength="36" value="Mote Linux"></div>
 <div><h2>Mote Display</h2>
-<p data-en="Edit the sample to try this title face. Includes Latin letters, digits and basic punctuation. Double-click the TTF to install.">点击样例试写。标题字体，包含英文字母、数字与部分标点，不含中文。双击 TTF 即可安装。</p>
-<div class="get"><a download href="downloads/0.1.0/MoteDisplay-Regular.ttf"><span data-en="Download font · TTF">下载字体 · TTF</span> ↓</a></div></div>
+<p data-en="Edit the sample to try this title face. Includes all 95 printable ASCII characters. Double-click the TTF to install.">点击样例试写。标题字体，覆盖全部 95 个可打印 ASCII 字符，不含中文。双击 TTF 即可安装。</p>
+<div class="get"><a download href="downloads/0.2.0/MoteDisplay-Regular.ttf"><span data-en="Download font · TTF">下载字体 · TTF</span> ↓</a></div></div>
 <div class="sample icons" aria-hidden="true"><img src="design-assets/mote-files.svg" alt=""><img src="design-assets/mote-terminal.svg" alt=""><img src="design-assets/mote-settings.svg" alt=""><img src="design-assets/mote-store.svg" alt=""></div>
 <div><h2>Crystal Icons</h2>
-<p data-en="Four application icons and four monochrome symbols for design tools. Not a complete desktop theme.">四枚应用图标和四枚单色符号，可直接导入设计工具。不是完整桌面主题。</p>
-<div class="get"><a download href="downloads/0.1.0/Mote-Icons.zip"><span data-en="Get 8 SVGs · ZIP">下载 8 个 SVG · ZIP</span> ↓</a></div></div>
+<p data-en="16 application icons and 24 monochrome symbols for design tools. Not a complete desktop theme.">16 枚应用图标和 24 枚单色符号，可直接导入设计工具。不是完整桌面主题。</p>
+<div class="get"><a download href="downloads/0.2.0/Mote-Icons.zip"><span data-en="Get 40 SVGs · ZIP">下载 40 个 SVG · ZIP</span> ↓</a></div></div>
+<details class="library"><summary data-en="Browse and download individual SVGs">浏览与单独下载 SVG 图标</summary>
+<div class="tiles"><a href="design-assets/icons/add-symbolic.svg" download><img loading="lazy" alt="" src="design-assets/icons/add-symbolic.svg"><span>add</span></a><a href="design-assets/icons/back-symbolic.svg" download><img loading="lazy" alt="" src="design-assets/icons/back-symbolic.svg"><span>back</span></a><a href="design-assets/icons/battery-symbolic.svg" download><img loading="lazy" alt="" src="design-assets/icons/battery-symbolic.svg"><span>battery</span></a><a href="design-assets/icons/bell-symbolic.svg" download><img loading="lazy" alt="" src="design-assets/icons/bell-symbolic.svg"><span>bell</span></a><a href="design-assets/icons/bluetooth-symbolic.svg" download><img loading="lazy" alt="" src="design-assets/icons/bluetooth-symbolic.svg"><span>bluetooth</span></a><a href="design-assets/icons/check-symbolic.svg" download><img loading="lazy" alt="" src="design-assets/icons/check-symbolic.svg"><span>check</span></a><a href="design-assets/icons/close-symbolic.svg" download><img loading="lazy" alt="" src="design-assets/icons/close-symbolic.svg"><span>close</span></a><a href="design-assets/icons/copy-symbolic.svg" download><img loading="lazy" alt="" src="design-assets/icons/copy-symbolic.svg"><span>copy</span></a><a href="design-assets/icons/display-symbolic.svg" download><img loading="lazy" alt="" src="design-assets/icons/display-symbolic.svg"><span>display</span></a><a href="design-assets/icons/download-symbolic.svg" download><img loading="lazy" alt="" src="design-assets/icons/download-symbolic.svg"><span>download</span></a><a href="design-assets/icons/folder-symbolic.svg" download><img loading="lazy" alt="" src="design-assets/icons/folder-symbolic.svg"><span>folder</span></a><a href="design-assets/icons/forward-symbolic.svg" download><img loading="lazy" alt="" src="design-assets/icons/forward-symbolic.svg"><span>forward</span></a><a href="design-assets/icons/home-symbolic.svg" download><img loading="lazy" alt="" src="design-assets/icons/home-symbolic.svg"><span>home</span></a><a href="design-assets/icons/lock-symbolic.svg" download><img loading="lazy" alt="" src="design-assets/icons/lock-symbolic.svg"><span>lock</span></a><a href="design-assets/icons/menu-symbolic.svg" download><img loading="lazy" alt="" src="design-assets/icons/menu-symbolic.svg"><span>menu</span></a><a href="design-assets/icons/mote-archive.svg" download><img loading="lazy" alt="" src="design-assets/icons/mote-archive.svg"><span>archive</span></a><a href="design-assets/icons/mote-browser.svg" download><img loading="lazy" alt="" src="design-assets/icons/mote-browser.svg"><span>browser</span></a><a href="design-assets/icons/mote-calendar.svg" download><img loading="lazy" alt="" src="design-assets/icons/mote-calendar.svg"><span>calendar</span></a><a href="design-assets/icons/mote-clock.svg" download><img loading="lazy" alt="" src="design-assets/icons/mote-clock.svg"><span>clock</span></a><a href="design-assets/icons/mote-code.svg" download><img loading="lazy" alt="" src="design-assets/icons/mote-code.svg"><span>code</span></a><a href="design-assets/icons/mote-download.svg" download><img loading="lazy" alt="" src="design-assets/icons/mote-download.svg"><span>download</span></a><a href="design-assets/icons/mote-editor.svg" download><img loading="lazy" alt="" src="design-assets/icons/mote-editor.svg"><span>editor</span></a><a href="design-assets/icons/mote-files.svg" download><img loading="lazy" alt="" src="design-assets/icons/mote-files.svg"><span>files</span></a><a href="design-assets/icons/mote-mail.svg" download><img loading="lazy" alt="" src="design-assets/icons/mote-mail.svg"><span>mail</span></a><a href="design-assets/icons/mote-music.svg" download><img loading="lazy" alt="" src="design-assets/icons/mote-music.svg"><span>music</span></a><a href="design-assets/icons/mote-photos.svg" download><img loading="lazy" alt="" src="design-assets/icons/mote-photos.svg"><span>photos</span></a><a href="design-assets/icons/mote-settings.svg" download><img loading="lazy" alt="" src="design-assets/icons/mote-settings.svg"><span>settings</span></a><a href="design-assets/icons/mote-store.svg" download><img loading="lazy" alt="" src="design-assets/icons/mote-store.svg"><span>store</span></a><a href="design-assets/icons/mote-terminal.svg" download><img loading="lazy" alt="" src="design-assets/icons/mote-terminal.svg"><span>terminal</span></a><a href="design-assets/icons/mote-trash.svg" download><img loading="lazy" alt="" src="design-assets/icons/mote-trash.svg"><span>trash</span></a><a href="design-assets/icons/mote-video.svg" download><img loading="lazy" alt="" src="design-assets/icons/mote-video.svg"><span>video</span></a><a href="design-assets/icons/mute-symbolic.svg" download><img loading="lazy" alt="" src="design-assets/icons/mute-symbolic.svg"><span>mute</span></a><a href="design-assets/icons/pause-symbolic.svg" download><img loading="lazy" alt="" src="design-assets/icons/pause-symbolic.svg"><span>pause</span></a><a href="design-assets/icons/play-symbolic.svg" download><img loading="lazy" alt="" src="design-assets/icons/play-symbolic.svg"><span>play</span></a><a href="design-assets/icons/power-symbolic.svg" download><img loading="lazy" alt="" src="design-assets/icons/power-symbolic.svg"><span>power</span></a><a href="design-assets/icons/refresh-symbolic.svg" download><img loading="lazy" alt="" src="design-assets/icons/refresh-symbolic.svg"><span>refresh</span></a><a href="design-assets/icons/search-symbolic.svg" download><img loading="lazy" alt="" src="design-assets/icons/search-symbolic.svg"><span>search</span></a><a href="design-assets/icons/trash-symbolic.svg" download><img loading="lazy" alt="" src="design-assets/icons/trash-symbolic.svg"><span>trash</span></a><a href="design-assets/icons/volume-symbolic.svg" download><img loading="lazy" alt="" src="design-assets/icons/volume-symbolic.svg"><span>volume</span></a><a href="design-assets/icons/wifi-symbolic.svg" download><img loading="lazy" alt="" src="design-assets/icons/wifi-symbolic.svg"><span>wifi</span></a></div></details>
 </section>
 <section class="content" id="walls">
-<h2 data-en="Glass series · Wallpapers">琉璃系列壁纸</h2>
+<h2 data-en="Glass & Paper · 4K Wallpapers">琉璃与折纸 · 4K 壁纸</h2>
 <mote-gallery>
 <div class="gallery"><div>
     <button aria-haspopup="dialog" data-art="glacier">
@@ -220,6 +235,27 @@ dialog button{position:absolute;right:8px;top:8px;color:white;background:#0007;b
       <strong data-en="Flare">焰心</strong>
     </button>
     <a href="art/flare.png" download="Mote-Flare.png"><span data-en="Download">下载</span> · 3840 × 2160 ↓</a>
+  </div>
+<div>
+    <button aria-haspopup="dialog" data-art="mist">
+      <img loading="lazy" src="art/mist.webp" alt="">
+      <strong data-en="Mist">青雾</strong>
+    </button>
+    <a href="art/mist.png" download="Mote-Mist.png"><span data-en="Download">下载</span> · 3840 × 2160 ↓</a>
+  </div>
+<div>
+    <button aria-haspopup="dialog" data-art="linen">
+      <img loading="lazy" src="art/linen.webp" alt="">
+      <strong data-en="Linen">暖砂</strong>
+    </button>
+    <a href="art/linen.png" download="Mote-Linen.png"><span data-en="Download">下载</span> · 3840 × 2160 ↓</a>
+  </div>
+<div>
+    <button aria-haspopup="dialog" data-art="frost">
+      <img loading="lazy" src="art/frost.webp" alt="">
+      <strong data-en="Frost">初霜</strong>
+    </button>
+    <a href="art/frost.png" download="Mote-Frost.png"><span data-en="Download">下载</span> · 3840 × 2160 ↓</a>
   </div></div>
 <dialog><form method="dialog"><button aria-label="关闭 / Close">×</button></form><img alt="Mote Linux"></dialog>
 </mote-gallery>

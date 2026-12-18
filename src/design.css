@@ -1,4 +1,4 @@
-@font-face{font-family:Mote;src:url(downloads/0.1.0/MoteDisplay-Regular.ttf) format("truetype");font-display:swap}
+@font-face{font-family:Mote;src:url(downloads/__VERSION__/MoteDisplay-Regular.ttf) format("truetype");font-display:swap}
 .design-intro{width:min(86%,1100px);margin:60px auto 88px}
 .design-intro small{letter-spacing:.12em;color:var(--mint)}
 .design-intro h1,.type input{font:clamp(38px,8vw,104px)/1.15 Mote,sans-serif;letter-spacing:0}
@@ -22,3 +22,14 @@
 .type input{font-size:11vw}
 .design-intro{margin:36px auto 52px}
 }
+.library{grid-column:1/-1;margin-top:-40px;border-block:1px solid var(--line)}
+.library summary{font-size:16px;color:#166151}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:6px;padding-bottom:20px}
+.tiles a,.tiles figure{margin:0;display:grid;place-items:center;align-content:center;gap:12px;height:104px;font:13px system-ui;background:#eaf3f1;border-radius:8px}
+.tiles a:hover,.tiles figure:hover{background:#c5eade}
+.tiles img{width:32px;height:32px;object-fit:contain}
+.tiles figcaption{pointer-events:none}
+@media(max-width:780px){.library{margin-top:0}}
+.pointers figure{margin:0;display:grid;place-items:center;align-self:stretch;flex:1}
+.pointers figure img{width:min(72%,60px);pointer-events:none}
+.pointers figcaption{display:none}

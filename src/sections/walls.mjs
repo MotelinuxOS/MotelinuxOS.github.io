@@ -12,7 +12,7 @@ function card({id,zh,en}) {
 }
 
 export default `<section class="content" id="walls">
-<h2 data-en="Glass series · Wallpapers">琉璃系列壁纸</h2>
+<h2 data-en="Glass & Paper · 4K Wallpapers">琉璃与折纸 · 4K 壁纸</h2>
 <mote-gallery>
 <div class="gallery">${collection.map(card).join('\n')}</div>
 <dialog><form method="dialog"><button aria-label="关闭 / Close">×</button></form><img alt="Mote Linux"></dialog>
