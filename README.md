@@ -15,5 +15,5 @@ Design page: src/sections/design.mjs, src/design.css. Copy the versioned files, 
 
 ## 授权与界面
 
-本次网格版起，Mote 自有且有权授权的新增代码与设计采用 [Mote 自研内容许可 1.0](MOTE-LICENSE.txt)。不改变已有授权，特别是 downloads/ 下的 0.1.0、0.2.0 及其源素材仍适用原 MIT 许可。不得用新条款覆盖旧包。
+网站的非字体原创内容适用 [MIT](LICENSE)。字体按独立声明授权，历史下载包与第三方组件保留原有授权。
 页面采用近黑底、暖白字、蓝紫强调、细线网格、直角控件，不使用圆角卡片或胶囊按钮。

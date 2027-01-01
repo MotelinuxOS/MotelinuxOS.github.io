@@ -28,7 +28,7 @@
   "lang.aria": "切换到英文",
   "menu.label": "菜单",
 
-  "footer.license": "Mote 新自研内容允许内部自用，商业销售、对外商业预装与付费分发须另行授权。历史版本和第三方许可不变。",
+  "footer.license": "Mote 原创代码与设计采用 MIT 许可，字体和第三方内容按各自许可使用。",
   "footer.terms": "许可条款 ↗",
 
   "hero.status": "Mote Linux · 开发中",
